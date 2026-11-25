@@ -1498,6 +1498,23 @@
         },
         {
           type: "lab",
+          id: "the-spare-copy", tier: "va", labComponents: ["lxr:net-perimeter"], title: "One Copy Too Many",
+          summary: "Meridian closed the refactor ticket for the product catalog connector, but nobody checked whether the old build system left something behind that shouldn't have stayed. Find out if it did, and how much it actually matters.",
+          scenario: "Meridian's dev team just replaced the old PHP connector for the product catalog with a newer version, and marked the refactor ticket as closed. Before the IT lead calls it truly done, they want an independent check: did the old build system leave something behind — a file, a config entry — that shouldn't be reachable from the outside?",
+          taskIdx: [0, 7],
+          skillIdx: [7, 9],
+          knowledgeIdx: [7, 9],
+          flags: [
+            { question: "Checking meridian-web01's robots.txt after the latest release, which single Disallow entry reveals the existence of a directory that shouldn't be publicly reachable?", flag: "FLAG{/legacy-build/}" },
+            { question: "Inside that directory you find a single file, left behind by mistake from an old build system and served as plain text instead of being executed. What is its full name, extension included?", flag: "FLAG{catalog-connector.php.bak}" },
+            { question: "That file is the old PHP code for the database connector. What plaintext password do you find hard-coded there, tied to the catalog_ro account?", flag: "FLAG{Catal0g_RO_2024!}" },
+            { question: "Comparing this finding with a credential leak that had granted write access to the orders database, which single property of the catalog_ro account lowers the severity you assign in your report?", flag: "FLAG{READ-ONLY}" }
+          ],
+          difficulty: "Beginner",
+          duration: "~1h-1.5h"
+        },
+        {
+          type: "lab",
           id: "breaking-in", tier: "pt", labComponents: ["lxr:web-meridian"], title: "Breaking In",
           summary: "Chain at least two weaknesses in a client's staging environment into working access, not just a list of theoretical issues.",
           scenario: "Meridian wants a real test this time: find a way in, not just a list of issues. You have full scope on their staging environment and need to chain at least two weaknesses into working access.",

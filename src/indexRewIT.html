@@ -1459,6 +1459,23 @@
         },
         {
           type: "lab",
+          id: "the-spare-copy", tier: "va", labComponents: ["lxr:net-perimeter"], title: "La copia di troppo",
+          summary: "Meridian ha chiuso il ticket di refactor del connettore del catalogo prodotti, ma nessuno ha controllato se il vecchio sistema di build ha lasciato in giro qualcosa che non doveva restare. Verifica se è davvero così, e quanto pesa quello che trovi.",
+          scenario: "Il team di sviluppo di Meridian ha appena sostituito il vecchio connettore PHP del catalogo prodotti con una versione più recente, e ha segnato il ticket di refactor come chiuso. Prima che il responsabile IT lo consideri davvero concluso, vuole un controllo indipendente: il vecchio sistema di build ha lasciato in giro qualcosa — un file, una entry di configurazione — che non dovrebbe essere raggiungibile dall'esterno?",
+          taskIdx: [0, 7],
+          skillIdx: [7, 9],
+          knowledgeIdx: [7, 9],
+          flags: [
+            { question: "Controllando il file robots.txt di meridian-web01 dopo l'ultimo rilascio, quale singola entry Disallow rivela l'esistenza di una directory che non dovrebbe essere raggiungibile pubblicamente?", flag: "FLAG{/legacy-build/}" },
+            { question: "Dentro quella directory trovi un singolo file, lasciato per errore da un vecchio sistema di build e servito come testo semplice invece di essere eseguito. Qual è il suo nome completo, estensione inclusa?", flag: "FLAG{catalog-connector.php.bak}" },
+            { question: "Quel file è il vecchio codice PHP del connettore al database. Quale password in chiaro trovi hard-coded, associata all'account catalog_ro?", flag: "FLAG{Catal0g_RO_2024!}" },
+            { question: "Confrontando questo finding con una fuga di credenziali che avesse dato accesso in scrittura al database ordini, quale singola caratteristica dell'account catalog_ro abbassa la severità che assegni nel report?", flag: "FLAG{READ-ONLY}" }
+          ],
+          difficulty: "Base",
+          duration: "~1h-1.5h"
+        },
+        {
+          type: "lab",
           id: "breaking-in", tier: "pt", labComponents: ["lxr:web-meridian"], title: "L'ingresso",
           summary: "Concatena almeno due debolezze nello staging di un cliente fino a ottenere un accesso reale, non solo un elenco di problemi teorici.",
           scenario: "Questa volta Meridian vuole un test vero: trova un modo per entrare, non solo un elenco di problemi. Hai pieno perimetro sul loro ambiente di staging e devi concatenare almeno due debolezze fino a ottenere un accesso reale.",
