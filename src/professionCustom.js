@@ -1,4 +1,4 @@
-// Profession Custom — shared matching engine + Claude API client for CPPT.
+// Profession Custom — shared matching engine + Claude API client for CPT.
 // Loaded via <script src="professionCustom.js"> by both indexRew.html and indexRewIT.html.
 // Every function is pure: ROLES/PATHS/pools/profession are passed in as arguments, nothing
 // closes over file-local globals, so this one file works unchanged in both languages and
