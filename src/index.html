@@ -1851,10 +1851,10 @@
           skillIdx: [7, 9],
           knowledgeIdx: [7, 9],
           flags: [
-            { question: "Controllando il file robots.txt di meridian-web01 dopo l'ultimo rilascio, quale singola entry Disallow rivela l'esistenza di una directory che non dovrebbe essere raggiungibile pubblicamente?", flag: "FLAG{/legacy-build/}" },
+            { question: "Il robots.txt di meridian-web01 elenca più di una entry Disallow. Quale di quelle directory esiste davvero sul server, ed è quindi stata lasciata esposta dall'ultimo rilascio?", flag: "FLAG{/legacy-build/}" },
             { question: "Dentro quella directory trovi un singolo file, lasciato per errore da un vecchio sistema di build e servito come testo semplice invece di essere eseguito. Qual è il suo nome completo, estensione inclusa?", flag: "FLAG{catalog-connector.php.bak}" },
             { question: "Quel file è il vecchio codice PHP del connettore al database. Quale password in chiaro trovi hard-coded, associata all'account catalog_ro?", flag: "FLAG{Catal0g_RO_2024!}" },
-            { question: "Confrontando questo finding con una fuga di credenziali che avesse dato accesso in scrittura al database ordini, quale singola caratteristica dell'account catalog_ro abbassa la severità che assegni nel report?", flag: "FLAG{READ-ONLY}" }
+            { question: "Confrontando questo finding con una fuga di credenziali che avesse dato accesso in scrittura al database del catalogo, quale singola caratteristica dell'account catalog_ro abbassa la severità che assegni nel report?", flag: "FLAG{READ-ONLY}" }
           ],
           difficulty: "Base",
           duration: "~1h-1.5h"
@@ -3578,10 +3578,10 @@
           skillIdx: [7, 9],
           knowledgeIdx: [7, 9],
           flags: [
-            { question: "Checking meridian-web01's robots.txt after the latest release, which single Disallow entry reveals the existence of a directory that shouldn't be publicly reachable?", flag: "FLAG{/legacy-build/}" },
+            { question: "meridian-web01's robots.txt lists more than one Disallow entry. Which of those directories actually exists on the server, and was therefore left exposed by the latest release?", flag: "FLAG{/legacy-build/}" },
             { question: "Inside that directory you find a single file, left behind by mistake from an old build system and served as plain text instead of being executed. What is its full name, extension included?", flag: "FLAG{catalog-connector.php.bak}" },
             { question: "That file is the old PHP code for the database connector. What plaintext password do you find hard-coded there, tied to the catalog_ro account?", flag: "FLAG{Catal0g_RO_2024!}" },
-            { question: "Comparing this finding with a credential leak that had granted write access to the orders database, which single property of the catalog_ro account lowers the severity you assign in your report?", flag: "FLAG{READ-ONLY}" }
+            { question: "Comparing this finding with a credential leak that had granted write access to the catalog database, which single property of the catalog_ro account lowers the severity you assign in your report?", flag: "FLAG{READ-ONLY}" }
           ],
           difficulty: "Beginner",
           duration: "~1h-1.5h"
