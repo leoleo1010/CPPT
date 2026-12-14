@@ -724,9 +724,37 @@
   }
   .env-launch{
     font-family:var(--font-sans);font-size:13px;font-weight:700;
-    color:var(--ink-faint);background:var(--panel);border:1px solid var(--line-soft);
+    color:var(--bg);background:var(--accent);border:1px solid var(--accent);
     border-radius:6px;padding:9px 18px;
+    cursor:pointer;
+  }
+  .env-launch:disabled{
+    color:var(--ink-faint);background:var(--panel);border-color:var(--line-soft);
     cursor:not-allowed;
+  }
+  .env-rebuild{
+    font-family:var(--font-sans);font-size:12px;font-weight:600;
+    color:var(--ink-muted);background:transparent;border:1px solid var(--line-soft);
+    border-radius:6px;padding:8px 14px;margin-left:8px;cursor:pointer;
+  }
+  .env-rebuild:disabled{opacity:.5;cursor:not-allowed;}
+  .env-stop{
+    font-family:var(--font-sans);font-size:12px;font-weight:600;
+    color:var(--accent-red);background:transparent;border:1px solid var(--accent-red);
+    border-radius:6px;padding:8px 14px;margin-left:8px;cursor:pointer;
+  }
+  .env-stop:disabled{opacity:.5;cursor:not-allowed;}
+  .env-status.on{color:var(--accent);border-color:var(--accent);}
+  .env-status.busy{color:var(--ink);border-color:var(--ink-muted);}
+  .env-status.err{color:var(--accent-red);border-color:var(--accent-red);}
+  .env-progress{font-size:13px;line-height:1.55;color:var(--ink);margin:12px 0;}
+  .env-progress ul{margin:6px 0 0;padding-left:18px;color:var(--ink-muted);}
+  .env-progress a{color:var(--accent);}
+  .env-progress .env-err{color:var(--accent-red);}
+  .env-log{
+    font-family:var(--font-mono);font-size:11px;line-height:1.45;color:var(--ink-muted);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;
+    padding:10px;margin:12px 0 0;max-height:240px;overflow:auto;white-space:pre-wrap;
   }
 
   @media (max-width:560px){
@@ -7250,6 +7278,134 @@
   "profileKeyKnowledge": {
     "it": "Conoscenze chiave",
     "en": "Key knowledge"
+  },
+  "envLaunch": {
+    "it": "Avvia ambiente virtuale",
+    "en": "Launch virtual environment"
+  },
+  "envRebuild": {
+    "it": "Ricrea da zero",
+    "en": "Rebuild from scratch"
+  },
+  "envRebuildAsk": {
+    "it": "Ricreare da zero le macchine di questo lab? Le modifiche fatte dentro le macchine si perdono e servono alcuni minuti.",
+    "en": "Rebuild this lab's machines from scratch? Changes made inside the machines are lost and it takes a few minutes."
+  },
+  "envChecking": {
+    "it": "Controllo",
+    "en": "Checking"
+  },
+  "envOff": {
+    "it": "Spento",
+    "en": "Off"
+  },
+  "envOn": {
+    "it": "Acceso",
+    "en": "Running"
+  },
+  "envBusy": {
+    "it": "In avvio",
+    "en": "Starting"
+  },
+  "envErr": {
+    "it": "Errore",
+    "en": "Error"
+  },
+  "envNoLauncher": {
+    "it": "Launcher non attivo",
+    "en": "Launcher not running"
+  },
+  "envNotReady": {
+    "it": "Non predisposto",
+    "en": "Not provisioned"
+  },
+  "envHintNoLauncher": {
+    "it": "Per accendere il lab sul tuo PC apri il sito dall'icona CPT sul desktop: il pulsante parla con il launcher locale (tools/launcher/cpt_launcher.py).",
+    "en": "To start the lab on your PC, open the site from the CPT desktop icon: the button talks to the local launcher (tools/launcher/cpt_launcher.py)."
+  },
+  "envHintMissing": {
+    "it": "Questo lab non ha ancora un teatro sul banco (catalogo/lab_CPPT): non c'è niente da accendere.",
+    "en": "This lab has no theater on the bench yet (catalogo/lab_CPPT): there is nothing to start."
+  },
+  "envHintFirst": {
+    "it": "Accende sul tuo PC le macchine del lab (containerlab su WSL) con i componenti del teatro, poi apre le shell, il sito e, se servono, Burp e la vista TopoViewer di VS Code. Il primo avvio richiede qualche minuto, i successivi pochi secondi.",
+    "en": "Starts the lab machines on your PC (containerlab on WSL) with the theater components, then opens the shells, the website and, when needed, Burp and the VS Code TopoViewer. The first start takes a few minutes, later ones a few seconds."
+  },
+  "envHintReady": {
+    "it": "Il lab è già pronto sul banco: si riaccende in pochi secondi e si aprono shell, sito e strumenti.",
+    "en": "The lab is already prepared on the bench: it restarts in a few seconds and opens shells, website and tools."
+  },
+  "envHintOn": {
+    "it": "Il lab è acceso. Premi di nuovo per riaprire shell, sito e strumenti; Ferma lo spegne e libera spazio; Ricrea da zero rifà le macchine.",
+    "en": "The lab is running. Press again to reopen shells, website and tools; Stop shuts it down and frees space; Rebuild from scratch recreates the machines."
+  },
+  "envHintOther": {
+    "it": "Sto avviando un altro lab ({lab}): aspetta che finisca.",
+    "en": "Another lab is starting ({lab}): wait for it to finish."
+  },
+  "envHintStops": {
+    "it": "Resta acceso un lab alla volta: {lab} verrà fermato (non cancellato).",
+    "en": "One lab runs at a time: {lab} will be stopped (not deleted)."
+  },
+  "envReadyIn": {
+    "it": "Pronto in {s} s.",
+    "en": "Ready in {s} s."
+  },
+  "envOpened": {
+    "it": "Aperti",
+    "en": "Opened"
+  },
+  "envSite": {
+    "it": "Sito del lab",
+    "en": "Lab website"
+  },
+  "envFromPc": {
+    "it": "dal tuo PC",
+    "en": "from your PC"
+  },
+  "envWarnings": {
+    "it": "Avvisi",
+    "en": "Warnings"
+  },
+  "envSkipped": {
+    "it": "Saltati sul banco",
+    "en": "Skipped on the bench"
+  },
+  "envFailed": {
+    "it": "Avvio non riuscito",
+    "en": "Start failed"
+  },
+  "envWorking": {
+    "it": "Avvio in corso",
+    "en": "Starting"
+  },
+  "envStop": {
+    "it": "Ferma ambiente virtuale",
+    "en": "Stop virtual environment"
+  },
+  "envStopAsk": {
+    "it": "Fermare il lab? Chiudo le sue shell e spengo le macchine, che restano sul disco e si riaccendono in pochi secondi. Per liberare spazio cancello gli altri lab fermi: si ricreano al prossimo avvio, in qualche minuto. Burp e il browser restano aperti.",
+    "en": "Stop the lab? Its shells are closed and its machines are shut down; they stay on disk and restart in a few seconds. To free space, the other stopped labs are deleted: they are rebuilt on their next start, in a few minutes. Burp and the browser stay open."
+  },
+  "envStopping": {
+    "it": "In arresto",
+    "en": "Stopping"
+  },
+  "envStopWorking": {
+    "it": "Arresto in corso",
+    "en": "Stopping"
+  },
+  "envStoppedIn": {
+    "it": "Fermato in {s} s.",
+    "en": "Stopped in {s} s."
+  },
+  "envStopFailed": {
+    "it": "Arresto non riuscito",
+    "en": "Stop failed"
+  },
+  "envHintOtherStop": {
+    "it": "Sto fermando un altro lab ({lab}): aspetta che finisca.",
+    "en": "Another lab is stopping ({lab}): wait for it to finish."
   }
 };
   var LOCALE = (function(){ try { return localStorage.getItem('cpptLocale') || 'it'; } catch (e) { return 'it'; } })();
@@ -7579,11 +7735,12 @@
     html += '<section class="lab-section"><h2>' + T('s246') + ' ' + T('s247') + '</h2><div class="stage-sub">' + T('s248') + '</div><div class="stage-tags">' + stage.skillIdx.map(function(idx){ return '<span class="tag-skill">' + esc(role.skills[idx]) + '</span>'; }).join('') + '</div><div class="stage-sub" style="margin-top:12px">' + T('s249') + '</div><div class="stage-tags">' + stage.knowledgeIdx.map(function(idx){ return '<span class="tag-knowledge">' + esc(role.knowledge[idx]) + '</span>'; }).join('') + '</div></section>';
 
     if (!isTabletop){
-      html += '<section class="lab-section"><h2>' + T('s250') + '</h2><div class="env-card"><div class="env-status">' + T('s251') + ' ' + T('s252') + '</div>' + (stage.labComponents ? '<div class="stage-sub">' + T('s253') + ' LXrange ' + T('s254') + '</div><div class="stage-tags">' + stage.labComponents.map(function(c){ return '<span class="tag-knowledge">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '<p class="lab-section-hint">' + T('s255') + ' lab ' + T('s256') + ' ' + T('s257') + ' ' + T('s258') + ' ' + T('s259') + ' VM ' + T('s260') + '. ' + T('s261') + ' ' + T('s262') + ' ' + T('s263') + ' ' + T('s264') + ' card ' + T('s265') + ' ' + T('s266') + ' ' + T('s267') + ' ' + T('s268') + ' ' + T('s269') + ' ' + T('s270') + ' ' + T('s271') + ' ' + T('s272') + ' ' + T('s273') + '.</p><button type="button" class="env-launch" disabled>' + T('s274') + ' VM</button></div></section>';
+      html += '<section class="lab-section"><h2>' + T('s250') + '</h2><div class="env-card" data-lab="' + esc(stage.id) + '"><div class="env-status">' + T('envChecking') + '&hellip;</div>' + (stage.labComponents ? '<div class="stage-sub">' + T('s253') + ' LXrange ' + T('s254') + '</div><div class="stage-tags">' + stage.labComponents.map(function(c){ return '<span class="tag-knowledge">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '<p class="lab-section-hint env-hint"></p><div class="env-progress" hidden></div><div class="env-actions"><button type="button" class="env-launch" disabled>' + T('envLaunch') + '</button><button type="button" class="env-stop" hidden>' + T('envStop') + '</button><button type="button" class="env-rebuild" hidden>' + T('envRebuild') + '</button></div><pre class="env-log" hidden></pre></div></section>';
     }
 
     labMain.innerHTML = html;
     labMain.scrollTop = 0;
+    if (!isTabletop) setTimeout(envRefresh, 0);   // openLab mostra la vista subito dopo
   }
 
   function openLab(role, stageIdx){
@@ -7598,6 +7755,7 @@
     labBack.focus();
   }
   function closeLab(){
+    clearTimeout(envTimer);
     labView.hidden = true;
     appEl.hidden = false;
     customEntryBtn.hidden = false;
@@ -7733,6 +7891,134 @@
     if (!input) return;
     e.preventDefault();
     submitChallenge(input.closest('.challenge-card'));
+  });
+
+  // ---------- Ambiente virtuale del lab ----------
+  // Il pulsante parla con il launcher locale (tools/launcher/cpt_launcher.py), che serve
+  // questa pagina su http://127.0.0.1:8765 e accende il lab sul banco WSL (containerlab +
+  // Ansible) con cpt/avvia.sh, poi apre shell, sito, Burp e TopoViewer; "Ferma" chiude le
+  // shell e lancia cpt/ferma.sh (lab fermo, altri lab fermi cancellati per liberare spazio).
+  // Aperta in altro modo (file://, GitHub Pages) la card dice come avviare il launcher.
+  var envTimer = null;
+  function envCard(){ return labMain.querySelector('.env-card'); }
+  function envSub(text, vars){
+    return String(text).replace(/\{(\w+)\}/g, function(m, k){ return (vars && vars[k] !== undefined) ? vars[k] : m; });
+  }
+  function envRefresh(){
+    clearTimeout(envTimer);
+    var card = envCard();
+    if (!card || labView.hidden) return;
+    if (location.protocol !== 'http:' || ['127.0.0.1', 'localhost'].indexOf(location.hostname) < 0){
+      envRender(card, null);
+      return;
+    }
+    fetch('/api/ambiente', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(info){ if (envCard() === card) envRender(card, info); },
+            function(){ if (envCard() === card) envRender(card, null); });
+  }
+  function envList(title, items, cls){
+    if (!items || !items.length) return '';
+    return '<div' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(title) + ':<ul>' + items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function envNotes(items){
+    return (items && items.length) ? '<ul>' + items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function envRender(card, info){
+    var lab = card.getAttribute('data-lab');
+    var chip = card.querySelector('.env-status'), hint = card.querySelector('.env-hint');
+    var prog = card.querySelector('.env-progress'), logEl = card.querySelector('.env-log');
+    var btn = card.querySelector('.env-launch'), rebuild = card.querySelector('.env-rebuild'), stop = card.querySelector('.env-stop');
+    function set(chipText, chipClass, hintText){
+      chip.textContent = chipText;
+      chip.className = 'env-status' + (chipClass ? ' ' + chipClass : '');
+      hint.textContent = hintText || '';
+      hint.hidden = !hintText;
+    }
+    prog.hidden = true; prog.innerHTML = '';
+    logEl.hidden = true; logEl.textContent = '';
+    btn.disabled = true; rebuild.hidden = true; rebuild.disabled = false; stop.hidden = true; stop.disabled = false;
+    if (!info){ set(T('envNoLauncher'), '', T('envHintNoLauncher')); return; }
+    if (info.disponibili.indexOf(lab) < 0){ set(T('envNotReady'), '', T('envHintMissing')); return; }
+    var st = info.stato || {};
+    var mine = st.lab === lab;
+    var on = info.acceso === lab;
+    var other = (typeof info.acceso === 'string' && info.acceso !== lab) ? info.acceso : '';
+    if (st.fase === 'avvio' || st.fase === 'arresto'){
+      var stopping = st.fase === 'arresto';
+      var chipText = T(stopping ? 'envStopping' : 'envBusy');
+      if (!mine){ set(chipText, 'busy', envSub(T(stopping ? 'envHintOtherStop' : 'envHintOther'), { lab: st.lab })); }
+      else {
+        set(chipText, 'busy', '');
+        prog.hidden = false;
+        prog.innerHTML = '<b>' + esc(st.passo || T(stopping ? 'envStopWorking' : 'envWorking')) + '</b> &middot; ' + (st.secondi || 0) + ' s' + envNotes(st.info) + envList(T('envSkipped'), st.saltati) + envList(T('envWarnings'), st.avvisi);
+        if (stopping){ stop.hidden = false; stop.disabled = true; stop.textContent = T('envStopWorking') + '\u2026'; }
+        else btn.textContent = T('envWorking') + '\u2026';
+      }
+      envTimer = setTimeout(envRefresh, 1500);
+      return;
+    }
+    btn.textContent = T('envLaunch');
+    stop.textContent = T('envStop');
+    btn.disabled = false;
+    if (mine && st.fase === 'errore'){
+      set(T('envErr'), 'err', '');
+      prog.hidden = false;
+      prog.innerHTML = '<b class="env-err">' + esc(T(st.azione === 'arresto' ? 'envStopFailed' : 'envFailed')) + ':</b> ' + esc(st.errore || '') + envNotes(st.info) + envList(T('envSkipped'), st.saltati);
+      if (st.righe && st.righe.length){ logEl.hidden = false; logEl.textContent = st.righe.join('\n'); }
+      rebuild.hidden = false;
+      stop.hidden = !on;
+      return;
+    }
+    if (on){
+      set(T('envOn'), 'on', T('envHintOn'));
+      rebuild.hidden = false;
+      stop.hidden = false;
+      if (mine && st.fase === 'pronto'){
+        var siti = (st.siti || []).map(function(x){ return '<li>' + esc(T('envSite')) + ' ' + esc(x.lab) + ' &rarr; ' + esc(T('envFromPc')) + ' <a href="' + esc(x.locale) + '" target="_blank" rel="noopener">' + esc(x.locale) + '</a></li>'; }).join('');
+        prog.hidden = false;
+        prog.innerHTML = '<b>' + esc(envSub(T('envReadyIn'), { s: st.secondi || 0 })) + '</b> ' + esc(T('envOpened')) + ': ' + esc((st.aperto || []).join(', ')) + '.' + (siti ? '<ul>' + siti + '</ul>' : '') + envNotes(st.info) + envList(T('envSkipped'), st.saltati) + envList(T('envWarnings'), st.avvisi);
+      }
+      return;
+    }
+    var ready = (info.pronti || []).indexOf(lab) >= 0;
+    set(T('envOff'), '', (ready ? T('envHintReady') : T('envHintFirst')) + (other ? ' ' + envSub(T('envHintStops'), { lab: other }) : ''));
+    rebuild.hidden = !ready;
+    if (mine && st.fase === 'fermato'){
+      prog.hidden = false;
+      prog.innerHTML = '<b>' + esc(envSub(T('envStoppedIn'), { s: st.secondi || 0 })) + '</b>' + envNotes(st.info) + envList(T('envWarnings'), st.avvisi);
+    }
+  }
+  function envPost(url, body, failText){
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.errore || ('HTTP ' + r.status)); });
+    }).then(envRefresh, function(err){
+      envRefresh();
+      window.alert(failText + ': ' + err.message);
+    });
+  }
+  function envStop(){
+    var card = envCard();
+    if (!card || !window.confirm(T('envStopAsk'))) return;
+    ['.env-launch', '.env-rebuild', '.env-stop'].forEach(function(sel){ card.querySelector(sel).disabled = true; });
+    envPost('/api/ambiente/ferma', { lab: card.getAttribute('data-lab') }, T('envStopFailed'));
+  }
+  function envLaunch(fromScratch){
+    var card = envCard();
+    if (!card) return;
+    if (fromScratch && !window.confirm(T('envRebuildAsk'))) return;
+    ['.env-launch', '.env-rebuild', '.env-stop'].forEach(function(sel){ card.querySelector(sel).disabled = true; });
+    envPost('/api/ambiente/avvia', { lab: card.getAttribute('data-lab'), daZero: !!fromScratch }, T('envFailed'));
+  }
+  labMain.addEventListener('click', function(e){
+    var b = e.target.closest('.env-launch, .env-rebuild, .env-stop');
+    if (!b || b.disabled) return;
+    if (b.classList.contains('env-stop')) envStop();
+    else envLaunch(b.classList.contains('env-rebuild'));
   });
 
   // ---------- Profession Custom ----------
