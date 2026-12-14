@@ -1139,6 +1139,8 @@
 </div>
 
 <script src="professionCustom.js"></script>
+<script src="flagCheck.js"></script>
+<script src="flags.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1537,9 +1539,9 @@
           skillIdx: [1, 9, 3],
           knowledgeIdx: [7, 8, 0, 1, 3],
           flags: [
-            { question: "Quale pattern di e-mail compare nella storia dei registrant WHOIS del dominio C2?", flag: "FLAG{shadowreg99-proton-mail}" },
-            { question: "Facendo pivot sull'IP iniziale tramite passive DNS, quale secondo dominio condivide la sua infrastruttura?", flag: "FLAG{cdn-nwtraders-status-net}" },
-            { question: "A quale famiglia di malware risale l'hash dell'allegato in quarantena?", flag: "FLAG{graphite-stealer}" }
+            { question: "Quale pattern di e-mail compare nella storia dei registrant WHOIS del dominio C2?" },
+            { question: "Facendo pivot sull'IP iniziale tramite passive DNS, quale secondo dominio condivide la sua infrastruttura?" },
+            { question: "A quale famiglia di malware risale l'hash dell'allegato in quarantena?" }
           ],
           difficulty: "Base",
           duration: "~2h",
@@ -1556,9 +1558,9 @@
           skillIdx: [2, 6],
           knowledgeIdx: [9, 10, 11],
           flags: [
-            { question: "Quale ID di tecnica MITRE ATT&CK copre l'allegato di phishing usato per l'accesso iniziale?", flag: "FLAG{T1566.001}" },
-            { question: "Quale ID di tecnica ATT&CK copre la persistenza tramite run-key del registro che hai trovato?", flag: "FLAG{T1547.001}" },
-            { question: "In base alla sovrapposizione di TTP, quale dossier candidato corrisponde a questa campagna?", flag: "FLAG{APT-GRAPHITE}" }
+            { question: "Quale ID di tecnica MITRE ATT&CK copre l'allegato di phishing usato per l'accesso iniziale?" },
+            { question: "Quale ID di tecnica ATT&CK copre la persistenza tramite run-key del registro che hai trovato?" },
+            { question: "In base alla sovrapposizione di TTP, quale dossier candidato corrisponde a questa campagna?" }
           ],
           difficulty: "Intermedio",
           duration: "~3h"
@@ -1572,8 +1574,8 @@
           skillIdx: [4, 8],
           knowledgeIdx: [4, 5],
           flags: [
-            { question: "Qual è l'indicatore in stile STIX formattato correttamente per il dominio C2?", flag: "FLAG{stix-domain-name-cdn-nwtraders-status-net}" },
-            { question: "Quale livello di gravità dovrebbe avere il riepilogo per il consiglio — Low, Medium, High o Critical?", flag: "FLAG{HIGH}" }
+            { question: "Qual è l'indicatore in stile STIX formattato correttamente per il dominio C2?" },
+            { question: "Quale livello di gravità dovrebbe avere il riepilogo per il consiglio — Low, Medium, High o Critical?" }
           ],
           difficulty: "Intermedio",
           duration: "~2h"
@@ -1668,9 +1670,9 @@
           skillIdx: [5, 0, 3],
           knowledgeIdx: [2, 6, 0],
           flags: [
-            { question: "Quale ID di alert è il vero positivo da escalare?", flag: "FLAG{ALERT-00417}" },
-            { question: "Quale account mostra il pattern di login impossibile dietro al picco di login falliti?", flag: "FLAG{svc-backup-eu}" },
-            { question: "Quale nome di processo ha generato la connessione in uscita bloccata?", flag: "FLAG{powershell.exe-encoded-cmd}" }
+            { question: "Quale ID di alert è il vero positivo da escalare?" },
+            { question: "Quale account mostra il pattern di login impossibile dietro al picco di login falliti?" },
+            { question: "Quale nome di processo ha generato la connessione in uscita bloccata?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -1684,9 +1686,9 @@
           skillIdx: [2, 1, 0],
           knowledgeIdx: [7, 5, 4, 8],
           flags: [
-            { question: "Quale CVE sul primo host è stato sfruttato dall'attaccante per l'accesso iniziale?", flag: "FLAG{CVE-2023-21554}" },
-            { question: "Quale seconda host mostra artefatti di movimento laterale via SMB?", flag: "FLAG{WKS-FIN-114}" },
-            { question: "Quale dominio C2 deve essere bloccato a firewall per contenere il canale?", flag: "FLAG{update-riverstone-cdn-net}" }
+            { question: "Quale CVE sul primo host è stato sfruttato dall'attaccante per l'accesso iniziale?" },
+            { question: "Quale seconda host mostra artefatti di movimento laterale via SMB?" },
+            { question: "Quale dominio C2 deve essere bloccato a firewall per contenere il canale?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -1780,11 +1782,11 @@
           skillIdx: [9],
           knowledgeIdx: [3, 4, 9],
           flags: [
-            { question: "Quale CVE specifica affligge OpenSSH 7.2p2, permettendo una negazione di servizio pre-autenticazione tramite l'invio di una password eccessivamente lunga?", flag: "FLAG{CVE-2016-6515}" },
-            { question: "Secondo NVD, questa CVE è sfruttabile da remoto, senza privilegi né interazione utente, con impatto solo sulla disponibilità (nessun impatto su dati). Quale vettore CVSS v3 base la descrive?", flag: "FLAG{AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H}" },
-            { question: "Quale CVE specifica affligge Apache 2.4.17/2.4.18 con mod_http2 abilitato, permettendo una negazione di servizio tramite manipolazione delle finestre di flow-control HTTP/2?", flag: "FLAG{CVE-2016-1546}" },
-            { question: "Questa CVE è sfruttabile da remoto, senza privilegi né interazione utente, ma con complessità di attacco alta, e impatto solo sulla disponibilità. Quale vettore CVSS v3 base la descrive?", flag: "FLAG{AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H}" },
-            { question: "Convertendo i due vettori CVSS v3 appena derivati nei rispettivi base score numerici (es. tramite il calcolatore ufficiale CVSS v3.0), qual è il base score esatto del servizio da prioritizzare per primo nel report di remediation?", flag: "FLAG{7.5}" }
+            { question: "Quale CVE specifica affligge OpenSSH 7.2p2, permettendo una negazione di servizio pre-autenticazione tramite l'invio di una password eccessivamente lunga?" },
+            { question: "Secondo NVD, questa CVE è sfruttabile da remoto, senza privilegi né interazione utente, con impatto solo sulla disponibilità (nessun impatto su dati). Quale vettore CVSS v3 base la descrive?" },
+            { question: "Quale CVE specifica affligge Apache 2.4.17/2.4.18 con mod_http2 abilitato, permettendo una negazione di servizio tramite manipolazione delle finestre di flow-control HTTP/2?" },
+            { question: "Questa CVE è sfruttabile da remoto, senza privilegi né interazione utente, ma con complessità di attacco alta, e impatto solo sulla disponibilità. Quale vettore CVSS v3 base la descrive?" },
+            { question: "Convertendo i due vettori CVSS v3 appena derivati nei rispettivi base score numerici (es. tramite il calcolatore ufficiale CVSS v3.0), qual è il base score esatto del servizio da prioritizzare per primo nel report di remediation?" }
           ],
           difficulty: "Base",
           duration: "~2.5h-3h",
@@ -1801,11 +1803,11 @@
           skillIdx: [7, 8],
           knowledgeIdx: [7, 10],
           flags: [
-            { question: "Lanciando ssh-audit contro l'OpenSSH 7.2p2 di meridian-web01, quale algoritmo host-key viene segnalato [fail] per l'uso di curve ellittiche sospettate di essere compromesse dalla NSA?", flag: "FLAG{ECDSA-SHA2-NISTP256}" },
-            { question: "Scansionando le porte web di meridian-web01 trovi la 80 aperta e la 443 chiusa. Per un retailer in ambito PCI DSS, quale controllo di sicurezza risulta quindi completamente assente sul sito verso i clienti?", flag: "FLAG{NO-TLS}" },
-            { question: "Controllando gli header HTTP di risposta di meridian-web01 con nikto, l'avviso segnala un header di sicurezza deprecato e consiglia una Content-Security-Policy in sostituzione. Qual è il nome esatto dell'header che risulta assente (non il meccanismo alternativo che nikto suggerisce)?", flag: "FLAG{X-FRAME-OPTIONS}" },
-            { question: "Eseguendo una content discovery su meridian-web01, trovi un endpoint diagnostico di default di Apache mai disabilitato dopo l'installazione, che espone dati live su connessioni e worker. Qual è il suo path?", flag: "FLAG{SERVER-STATUS}" },
-            { question: "Hai raccolto quattro finding in questo lab. Due sono difetti di configurazione che rientrano nella famiglia System and Information Integrity (SI) di NIST SP 800-53 - ma uno riguarda la protezione dei dati in transito e appartiene a una famiglia completamente diversa. Quale?", flag: "FLAG{SC}" }
+            { question: "Lanciando ssh-audit contro l'OpenSSH 7.2p2 di meridian-web01, quale algoritmo host-key viene segnalato [fail] per l'uso di curve ellittiche sospettate di essere compromesse dalla NSA?" },
+            { question: "Scansionando le porte web di meridian-web01 trovi la 80 aperta e la 443 chiusa. Per un retailer in ambito PCI DSS, quale controllo di sicurezza risulta quindi completamente assente sul sito verso i clienti?" },
+            { question: "Controllando gli header HTTP di risposta di meridian-web01 con nikto, l'avviso segnala un header di sicurezza deprecato e consiglia una Content-Security-Policy in sostituzione. Qual è il nome esatto dell'header che risulta assente (non il meccanismo alternativo che nikto suggerisce)?" },
+            { question: "Eseguendo una content discovery su meridian-web01, trovi un endpoint diagnostico di default di Apache mai disabilitato dopo l'installazione, che espone dati live su connessioni e worker. Qual è il suo path?" },
+            { question: "Hai raccolto quattro finding in questo lab. Due sono difetti di configurazione che rientrano nella famiglia System and Information Integrity (SI) di NIST SP 800-53 - ma uno riguarda la protezione dei dati in transito e appartiene a una famiglia completamente diversa. Quale?" }
           ],
           difficulty: "Base",
           duration: "~2h-2.5h"
@@ -1819,10 +1821,10 @@
           skillIdx: [6, 8],
           knowledgeIdx: [9, 10],
           flags: [
-            { question: "Scansionando tutte le porte di meridian-web01 trovi un nuovo servizio in ascolto sulla 3306. Quale versione esatta di MySQL identifica il banner?", flag: "FLAG{5.7.17}" },
-            { question: "Quale CVE specifica affligge MySQL 5.7.17, permettendo una negazione di servizio pre-autenticazione tramite un pacchetto di autenticazione malformato? Nelle note, annota anche come un attaccante potrebbe sfruttarla per causare danno a Meridian.", flag: "FLAG{CVE-2017-3599}" },
-            { question: "Uno script di controllo (mysql-empty-password) rivela un account senza password. Quale?", flag: "FLAG{ROOT}" },
-            { question: "Hai due finding aperti su questo servizio: la CVE DoS (disponibilità) e l'account root senza password (accesso completo ai dati ordini). Quale dei due apriresti per primo nell'executive summary al CEO?", flag: "FLAG{EMPTY-ROOT-PASSWORD}" }
+            { question: "Scansionando tutte le porte di meridian-web01 trovi un nuovo servizio in ascolto sulla 3306. Quale versione esatta di MySQL identifica il banner?" },
+            { question: "Quale CVE specifica affligge MySQL 5.7.17, permettendo una negazione di servizio pre-autenticazione tramite un pacchetto di autenticazione malformato? Nelle note, annota anche come un attaccante potrebbe sfruttarla per causare danno a Meridian." },
+            { question: "Uno script di controllo (mysql-empty-password) rivela un account senza password. Quale?" },
+            { question: "Hai due finding aperti su questo servizio: la CVE DoS (disponibilità) e l'account root senza password (accesso completo ai dati ordini). Quale dei due apriresti per primo nell'executive summary al CEO?" }
           ],
           difficulty: "Base",
           duration: "~1.5h-2h"
@@ -1836,8 +1838,8 @@
           skillIdx: [7],
           knowledgeIdx: [7],
           flags: [
-            { question: "Dopo aver generato il certificato CA di mitmproxy, averlo reso fidato sul sistema e instradato il traffico verso SharpenTool-target attraverso il proxy, quale valore compare nell'header di risposta una volta decifrato il traffico HTTPS?", flag: "FLAG{TOOLKIT-VERIFIED}" },
-            { question: "Generando con cewl una wordlist su misura dal contenuto del sito di SharpenTool-target e usandola con gobuster per la content discovery, quale endpoint nascosto - mai linkato da nessuna pagina, introvabile con una wordlist generica - riesci a scoprire?", flag: "FLAG{ZEPHYRION-STATUS}" }
+            { question: "Dopo aver generato il certificato CA di mitmproxy, averlo reso fidato sul sistema e instradato il traffico verso SharpenTool-target attraverso il proxy, quale valore compare nell'header di risposta una volta decifrato il traffico HTTPS?" },
+            { question: "Generando con cewl una wordlist su misura dal contenuto del sito di SharpenTool-target e usandola con gobuster per la content discovery, quale endpoint nascosto - mai linkato da nessuna pagina, introvabile con una wordlist generica - riesci a scoprire?" }
           ],
           difficulty: "Intermedio",
           duration: "~1.5h-2h"
@@ -1851,10 +1853,10 @@
           skillIdx: [7, 9],
           knowledgeIdx: [7, 9],
           flags: [
-            { question: "Il robots.txt di meridian-web01 elenca più di una entry Disallow. Quale di quelle directory esiste davvero sul server, ed è quindi stata lasciata esposta dall'ultimo rilascio?", flag: "FLAG{/legacy-build/}" },
-            { question: "Dentro quella directory trovi un singolo file, lasciato per errore da un vecchio sistema di build e servito come testo semplice invece di essere eseguito. Qual è il suo nome completo, estensione inclusa?", flag: "FLAG{catalog-connector.php.bak}" },
-            { question: "Quel file è il vecchio codice PHP del connettore al database. Quale password in chiaro trovi hard-coded, associata all'account catalog_ro?", flag: "FLAG{Catal0g_RO_2024!}" },
-            { question: "Confrontando questo finding con una fuga di credenziali che avesse dato accesso in scrittura al database del catalogo, quale singola caratteristica dell'account catalog_ro abbassa la severità che assegni nel report?", flag: "FLAG{READ-ONLY}" }
+            { question: "Il robots.txt di meridian-web01 elenca più di una entry Disallow. Quale di quelle directory esiste davvero sul server, ed è quindi stata lasciata esposta dall'ultimo rilascio?" },
+            { question: "Dentro quella directory trovi un singolo file, lasciato per errore da un vecchio sistema di build e servito come testo semplice invece di essere eseguito. Qual è il suo nome completo, estensione inclusa?" },
+            { question: "Quel file è il vecchio codice PHP del connettore al database. Quale password in chiaro trovi hard-coded, associata all'account catalog_ro?" },
+            { question: "Confrontando questo finding con una fuga di credenziali che avesse dato accesso in scrittura al database del catalogo, quale singola caratteristica dell'account catalog_ro abbassa la severità che assegni nel report?" }
           ],
           difficulty: "Base",
           duration: "~1h-1.5h"
@@ -1868,9 +1870,9 @@
           skillIdx: [7, 8],
           knowledgeIdx: [3, 9],
           flags: [
-            { question: "Scrivi il valore esatto del parametro filename con cui sei riuscito a farti consegnare un file fuori dalla cartella delle foto.", flag: "FLAG{..%252f..%252f..%252fetc/passwd}" },
-            { question: "Nel contenuto di /etc/passwd che ottieni, quale account di sistema ha una shell interattiva (/bin/bash) quando invece dovrebbe averne una non interattiva, rendendo più pericoloso un eventuale accesso futuro a quell'account?", flag: "FLAG{www-data}" },
-            { question: "Confrontando questo finding con una variante dello stesso endpoint che avesse permesso anche la scrittura di file arbitrari sul server, oltre alla Confidentiality già persa qui, quale altra proprietà della CIA triad verrebbe coinvolta?", flag: "FLAG{INTEGRITY}" }
+            { question: "Scrivi il valore esatto del parametro filename con cui sei riuscito a farti consegnare un file fuori dalla cartella delle foto." },
+            { question: "Nel contenuto di /etc/passwd che ottieni, quale account di sistema ha una shell interattiva (/bin/bash) quando invece dovrebbe averne una non interattiva, rendendo più pericoloso un eventuale accesso futuro a quell'account?" },
+            { question: "Confrontando questo finding con una variante dello stesso endpoint che avesse permesso anche la scrittura di file arbitrari sul server, oltre alla Confidentiality già persa qui, quale altra proprietà della CIA triad verrebbe coinvolta?" }
           ],
           difficulty: "Intermedio",
           duration: "~1.5h-2h"
@@ -1884,9 +1886,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "Scrivi il valore esatto del parametro stockApi con cui sei riuscito ad aprire il pannello interno.", flag: "FLAG{http://127.1/magazzino-%2569nterno}" },
-            { question: "Una volta dentro il pannello interno, quale credenziale di servizio trovi esposta?", flag: "FLAG{sk_stock_7f3a9c2b}" },
-            { question: "Se quell'endpoint, oltre a leggere, avesse permesso anche di inondare di richieste un sistema interno, quale proprietà della CIA triad entrerebbe in gioco, oltre alla Confidentiality già persa qui?", flag: "FLAG{AVAILABILITY}" }
+            { question: "Scrivi il valore esatto del parametro stockApi con cui sei riuscito ad aprire il pannello interno." },
+            { question: "Una volta dentro il pannello interno, quale credenziale di servizio trovi esposta?" },
+            { question: "Se quell'endpoint, oltre a leggere, avesse permesso anche di inondare di richieste un sistema interno, quale proprietà della CIA triad entrerebbe in gioco, oltre alla Confidentiality già persa qui?" }
           ],
           difficulty: "Intermedio",
           duration: "~1.5h-2h"
@@ -1900,9 +1902,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "Nella seconda risposta che hai ricevuto, scrivi il nome del metodo che compare nel messaggio di errore del server.", flag: "FLAG{GPOST}" },
-            { question: "La risposta di errore rivela quale dei due server ha davvero elaborato la richiesta malformata. Quale valore ha l'header Server in quella risposta?", flag: "FLAG{Apache/2.4.18 (Ubuntu)}" },
-            { question: "Questo disaccordo permette al back-end di eseguire contenuto che l'utente non ha mai davvero inviato in quella forma. Quale proprietà della CIA triad viene violata, diversa da Confidentiality e Availability già viste negli altri lab?", flag: "FLAG{INTEGRITY}" }
+            { question: "Nella seconda risposta che hai ricevuto, scrivi il nome del metodo che compare nel messaggio di errore del server." },
+            { question: "La risposta di errore rivela quale dei due server ha davvero elaborato la richiesta malformata. Quale valore ha l'header Server in quella risposta?" },
+            { question: "Questo disaccordo permette al back-end di eseguire contenuto che l'utente non ha mai davvero inviato in quella forma. Quale proprietà della CIA triad viene violata, diversa da Confidentiality e Availability già viste negli altri lab?" }
           ],
           difficulty: "Intermedio",
           duration: "~1.5h-2h"
@@ -1916,9 +1918,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "Qual è il percorso assoluto del file che il server legge durante l'attacco?", flag: "FLAG{/etc/meridian/node-id}" },
-            { question: "Nel log del tuo listener, quale indirizzo IP ha scaricato il DTD?", flag: "FLAG{203.0.113.10}" },
-            { question: "Qual è il contenuto del file esfiltrato?", flag: "FLAG{meridian-web01}" }
+            { question: "Qual è il percorso assoluto del file che il server legge durante l'attacco?" },
+            { question: "Nel log del tuo listener, quale indirizzo IP ha scaricato il DTD?" },
+            { question: "Qual è il contenuto del file esfiltrato?" }
           ],
           difficulty: "Avanzato",
           duration: "~2h-2.5h"
@@ -1932,9 +1934,9 @@
           skillIdx: [2, 3],
           knowledgeIdx: [0],
           flags: [
-            { question: "Qual è la password in chiaro dietro l'hash admin recuperato 5f4dcc3b5aa765d61d8327deb882cf99?", flag: "FLAG{password}" },
-            { question: "Quale parametro HTTP del form di login admin è vulnerabile a injection quando testi da autenticato?", flag: "FLAG{search}" },
-            { question: "Quale singola tecnica (info leakage tramite ___) ti ha permesso di trovare il file di backup?", flag: "FLAG{DIRECTORY-LISTING}" }
+            { question: "Qual è la password in chiaro dietro l'hash admin recuperato 5f4dcc3b5aa765d61d8327deb882cf99?" },
+            { question: "Quale parametro HTTP del form di login admin è vulnerabile a injection quando testi da autenticato?" },
+            { question: "Quale singola tecnica (info leakage tramite ___) ti ha permesso di trovare il file di backup?" }
           ],
           difficulty: "Intermedio",
           duration: "~4h",
@@ -1951,9 +1953,9 @@
           skillIdx: [0, 4, 10],
           knowledgeIdx: [6, 8],
           flags: [
-            { question: "Cosa restituisce l'endpoint di debug nascosto dell'applicazione una volta che il tuo script lo raggiunge?", flag: "FLAG{DEBUG-MODE-ON}" },
-            { question: "Quale codifica di testo usa il protocollo custom, che il tuo script deve replicare per farsi capire dal server?", flag: "FLAG{BASE64}" },
-            { question: "Quale valore restituisce il server una volta che il tuo script si autentica senza una password valida?", flag: "FLAG{ACCESS-GRANTED}" }
+            { question: "Cosa restituisce l'endpoint di debug nascosto dell'applicazione una volta che il tuo script lo raggiunge?" },
+            { question: "Quale codifica di testo usa il protocollo custom, che il tuo script deve replicare per farsi capire dal server?" },
+            { question: "Quale valore restituisce il server una volta che il tuo script si autentica senza una password valida?" }
           ],
           difficulty: "Intermedio",
           duration: "~3h"
@@ -1967,9 +1969,9 @@
           skillIdx: [6, 8],
           knowledgeIdx: [5, 11],
           flags: [
-            { question: "Quale sezione deve comparire per prima in un documento di Rules of Engagement firmato, prima che inizi qualsiasi test?", flag: "FLAG{AUTHORISATION}" },
-            { question: "Quale punteggio CVSS v3 assegneresti al finding concatenato de «L'ingresso», arrotondato a un decimale?", flag: "FLAG{8.8}" },
-            { question: "Con quale singola parola dovrebbe aprirsi una riga dell'executive summary perché un membro del consiglio legga il rischio, non il gergo?", flag: "FLAG{IMPACT}" }
+            { question: "Quale sezione deve comparire per prima in un documento di Rules of Engagement firmato, prima che inizi qualsiasi test?" },
+            { question: "Quale punteggio CVSS v3 assegneresti al finding concatenato de «L'ingresso», arrotondato a un decimale?" },
+            { question: "Con quale singola parola dovrebbe aprirsi una riga dell'executive summary perché un membro del consiglio legga il rischio, non il gergo?" }
           ],
           difficulty: "Intermedio",
           duration: "~3h"
@@ -1983,9 +1985,9 @@
           skillIdx: [2, 3, 4],
           knowledgeIdx: [2],
           flags: [
-            { question: "Quale tecnica estrae gli hash delle password direttamente dall'interfaccia di replica del domain controller, senza mai toccare LSASS?", flag: "FLAG{DCSYNC}" },
-            { question: "Qual è il nome del service account dimenticato che ti dà il primo punto d'appoggio?", flag: "FLAG{svc-backup-2019}" },
-            { question: "Sotto quanti tentativi di autenticazione all'ora devi restare per rimanere invisibile all'EDR, secondo il runbook trapelato?", flag: "FLAG{50}" }
+            { question: "Quale tecnica estrae gli hash delle password direttamente dall'interfaccia di replica del domain controller, senza mai toccare LSASS?" },
+            { question: "Qual è il nome del service account dimenticato che ti dà il primo punto d'appoggio?" },
+            { question: "Sotto quanti tentativi di autenticazione all'ora devi restare per rimanere invisibile all'EDR, secondo il runbook trapelato?" }
           ],
           difficulty: "Avanzato",
           duration: "~6h",
@@ -2002,9 +2004,9 @@
           skillIdx: [1],
           knowledgeIdx: [0],
           flags: [
-            { question: "Quale pretesto ottiene il click-through simulato più alto: una fattura, un avviso HR o un avviso IT di reset password?", flag: "FLAG{IT-PASSWORD-RESET}" },
-            { question: "Quale credenziale raccoglie per prima la tua pagina di login fasulla?", flag: "FLAG{FINANCE-SSO}" },
-            { question: "A quale sistema interno dà accesso per prima la credenziale raccolta?", flag: "FLAG{EXPENSE-PORTAL}" }
+            { question: "Quale pretesto ottiene il click-through simulato più alto: una fattura, un avviso HR o un avviso IT di reset password?" },
+            { question: "Quale credenziale raccoglie per prima la tua pagina di login fasulla?" },
+            { question: "A quale sistema interno dà accesso per prima la credenziale raccolta?" }
           ],
           difficulty: "Avanzato",
           duration: "~3h"
@@ -2018,9 +2020,9 @@
           skillIdx: [9],
           knowledgeIdx: [1],
           flags: [
-            { question: "Quale protocollo esposto sul confine IT/OT non prevede autenticazione per progettazione?", flag: "FLAG{MODBUS}" },
-            { question: "Quale metodo di fingerprinting passivo identifica il controller esposto senza inviargli alcun comando?", flag: "FLAG{BANNER-GRAB}" },
-            { question: "Quale singola modifica di configurazione sul firewall di confine chiuderebbe la falla che hai trovato?", flag: "FLAG{SEGMENT-VLAN}" }
+            { question: "Quale protocollo esposto sul confine IT/OT non prevede autenticazione per progettazione?" },
+            { question: "Quale metodo di fingerprinting passivo identifica il controller esposto senza inviargli alcun comando?" },
+            { question: "Quale singola modifica di configurazione sul firewall di confine chiuderebbe la falla che hai trovato?" }
           ],
           difficulty: "Avanzato",
           duration: "~4h"
@@ -2036,9 +2038,9 @@
           skillIdx: [2, 10],
           knowledgeIdx: [9, 8],
           flags: [
-            { question: "Un endpoint restituisce la fattura di un altro cliente quando cambi l'id numerico nell'URL. A quale categoria della OWASP API Security Top 10 (2023) appartiene?", flag: "FLAG{BOLA}" },
-            { question: "L'API di login emette un JWT. Quale valore dell'header «alg», se il server lo accetta, ti permette di forgiare un token valido senza la chiave di firma?", flag: "FLAG{NONE}" },
-            { question: "Un apice singolo nel parametro di ricerca prodotti provoca un errore del database. Quale classe di vulnerabilità conferma?", flag: "FLAG{SQL-INJECTION}" }
+            { question: "Un endpoint restituisce la fattura di un altro cliente quando cambi l'id numerico nell'URL. A quale categoria della OWASP API Security Top 10 (2023) appartiene?" },
+            { question: "L'API di login emette un JWT. Quale valore dell'header «alg», se il server lo accetta, ti permette di forgiare un token valido senza la chiave di firma?" },
+            { question: "Un apice singolo nel parametro di ricerca prodotti provoca un errore del database. Quale classe di vulnerabilità conferma?" }
           ],
           difficulty: "Intermedio",
           duration: "~4h",
@@ -2057,9 +2059,9 @@
           skillIdx: [2, 3],
           knowledgeIdx: [3, 4],
           flags: [
-            { question: "Richiedi i service ticket per account con un Service Principal Name impostato, poi li cracchi offline. Come si chiama questa tecnica?", flag: "FLAG{KERBEROASTING}" },
-            { question: "Un certificate template consente un subject fornito dall'enrollee più una EKU di client-authentication per qualsiasi utente. Quale escalation AD CS (ESCx) è questa?", flag: "FLAG{ESC1}" },
-            { question: "Ti autentichi su un secondo host riutilizzando un hash NTLM catturato, senza mai craccarlo. Nomina la tecnica.", flag: "FLAG{PASS-THE-HASH}" }
+            { question: "Richiedi i service ticket per account con un Service Principal Name impostato, poi li cracchi offline. Come si chiama questa tecnica?" },
+            { question: "Un certificate template consente un subject fornito dall'enrollee più una EKU di client-authentication per qualsiasi utente. Quale escalation AD CS (ESCx) è questa?" },
+            { question: "Ti autentichi su un secondo host riutilizzando un hash NTLM catturato, senza mai craccarlo. Nomina la tecnica." }
           ],
           difficulty: "Avanzato",
           duration: "~5h",
@@ -2078,9 +2080,9 @@
           skillIdx: [2, 9],
           knowledgeIdx: [9, 2],
           flags: [
-            { question: "Un bucket pubblico espone un file di configurazione con credenziali a lungo termine. Quale prefisso di quattro caratteri identifica un AWS access key ID?", flag: "FLAG{AKIA}" },
-            { question: "Da un server vulnerabile recuperi credenziali temporanee di ruolo. Quale indirizzo IP ospita il servizio di instance metadata del cloud?", flag: "FLAG{169.254.169.254}" },
-            { question: "Scali privilegi collegando una policy di amministratore alla tua stessa identità. Quale azione IAM lo rende possibile?", flag: "FLAG{ATTACH-USER-POLICY}" }
+            { question: "Un bucket pubblico espone un file di configurazione con credenziali a lungo termine. Quale prefisso di quattro caratteri identifica un AWS access key ID?" },
+            { question: "Da un server vulnerabile recuperi credenziali temporanee di ruolo. Quale indirizzo IP ospita il servizio di instance metadata del cloud?" },
+            { question: "Scali privilegi collegando una policy di amministratore alla tua stessa identità. Quale azione IAM lo rende possibile?" }
           ],
           difficulty: "Avanzato",
           duration: "~4h",
@@ -2100,9 +2102,9 @@
           skillIdx: [6, 8],
           knowledgeIdx: [2, 5, 11],
           flags: [
-            { question: "Un threat-led penetration test (TLPT) di DORA segue la metodologia di quale framework europeo?", flag: "FLAG{TIBER-EU}" },
-            { question: "Quanti fornitori indipendenti e accreditati richiede un TLPT — uno per la threat intelligence e uno per il red teaming?", flag: "FLAG{TWO}" },
-            { question: "Quale piccolo gruppo interno è l'unico a sapere che il test è in corso e ne mantiene il controllo dall'inizio alla fine?", flag: "FLAG{WHITE-TEAM}" }
+            { question: "Un threat-led penetration test (TLPT) di DORA segue la metodologia di quale framework europeo?" },
+            { question: "Quanti fornitori indipendenti e accreditati richiede un TLPT — uno per la threat intelligence e uno per il red teaming?" },
+            { question: "Quale piccolo gruppo interno è l'unico a sapere che il test è in corso e ne mantiene il controllo dall'inizio alla fine?" }
           ],
           difficulty: "Avanzato",
           duration: "~8h",
@@ -2153,9 +2155,9 @@
           skillIdx: [0, 6, 1],
           knowledgeIdx: [4, 0, 2],
           flags: [
-            { question: "A quale controllo dell'Annex A corrisponde il gap evidenziato?", flag: "FLAG{A.5.15}" },
-            { question: "A chi appartiene l'account il cui accesso non è mai stato revocato dopo l'ultimo giorno di lavoro?", flag: "FLAG{j.alder-fin-ops}" },
-            { question: "Che classificazione di non conformità deve avere questo finding — Minor o Major?", flag: "FLAG{MINOR}" }
+            { question: "A quale controllo dell'Annex A corrisponde il gap evidenziato?" },
+            { question: "A chi appartiene l'account il cui accesso non è mai stato revocato dopo l'ultimo giorno di lavoro?" },
+            { question: "Che classificazione di non conformità deve avere questo finding — Minor o Major?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2169,9 +2171,9 @@
           skillIdx: [3, 4, 5],
           knowledgeIdx: [3, 5, 1],
           flags: [
-            { question: "Quale controllo dell'Annex A ISO/IEC 27001 viola il gap ricorrente nella revisione degli accessi?", flag: "FLAG{A.5.18}" },
-            { question: "Il gap di due diligence sul fornitore va classificato come Minor o Major?", flag: "FLAG{MAJOR}" },
-            { question: "Quale clausola ISO/IEC 27001 regola come giustificare l'esclusione dal perimetro di questo audit della filiale appena acquisita e non ancora integrata?", flag: "FLAG{CLAUSE-4.3}" }
+            { question: "Quale controllo dell'Annex A ISO/IEC 27001 viola il gap ricorrente nella revisione degli accessi?" },
+            { question: "Il gap di due diligence sul fornitore va classificato come Minor o Major?" },
+            { question: "Quale clausola ISO/IEC 27001 regola come giustificare l'esclusione dal perimetro di questo audit della filiale appena acquisita e non ancora integrata?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2271,9 +2273,9 @@
           skillIdx: [6, 0, 4],
           knowledgeIdx: [3, 0, 2],
           flags: [
-            { question: "Quale articolo della modifica introduce la nuova scadenza per la notifica di violazione?", flag: "FLAG{ART-12}" },
-            { question: "Quale flusso di dati attuale non ha una base giuridica documentata secondo le nuove regole?", flag: "FLAG{MARKETING-EMAIL-LIST}" },
-            { question: "Qual è la nuova scadenza di notifica che la checklist deve imporre, in ore?", flag: "FLAG{72H}" }
+            { question: "Quale articolo della modifica introduce la nuova scadenza per la notifica di violazione?" },
+            { question: "Quale flusso di dati attuale non ha una base giuridica documentata secondo le nuove regole?" },
+            { question: "Qual è la nuova scadenza di notifica che la checklist deve imporre, in ore?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2287,9 +2289,9 @@
           skillIdx: [3, 1, 4],
           knowledgeIdx: [4, 3, 1],
           flags: [
-            { question: "Quale attività di trattamento nell'app fa scattare la soglia obbligatoria della DPIA?", flag: "FLAG{PROFILING-FOR-PERSONALISED-OFFERS}" },
-            { question: "Quale mitigazione riporta il rischio residuo a un livello accettabile?", flag: "FLAG{OPT-IN-PSEUDONYMISATION}" },
-            { question: "Se i clienti non danno consenso esplicito, quale base giuridica dell'art. 6 GDPR potrebbe comunque giustificare la profilazione?", flag: "FLAG{LEGITIMATE-INTEREST}" }
+            { question: "Quale attività di trattamento nell'app fa scattare la soglia obbligatoria della DPIA?" },
+            { question: "Quale mitigazione riporta il rischio residuo a un livello accettabile?" },
+            { question: "Se i clienti non danno consenso esplicito, quale base giuridica dell'art. 6 GDPR potrebbe comunque giustificare la profilazione?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2392,9 +2394,9 @@
           skillIdx: [4, 7, 8],
           knowledgeIdx: [0, 5, 3],
           flags: [
-            { question: "Quale sezione del deck di slide ha più bisogno di adattamento per questo pubblico non tecnico?", flag: "FLAG{TECHNICAL-JARGON-SLIDE}" },
-            { question: "Quale verifica rapida durante la sessione confirma se il messaggio è arrivato?", flag: "FLAG{LIVE-POLL-QUIZ}" },
-            { question: "Quale metrica dimostra l'efficacia della sessione una settimana dopo?", flag: "FLAG{PHISHING-CLICK-RATE-DROP}" }
+            { question: "Quale sezione del deck di slide ha più bisogno di adattamento per questo pubblico non tecnico?" },
+            { question: "Quale verifica rapida durante la sessione confirma se il messaggio è arrivato?" },
+            { question: "Quale metrica dimostra l'efficacia della sessione una settimana dopo?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2408,9 +2410,9 @@
           skillIdx: [1, 2, 3],
           knowledgeIdx: [1, 2, 6],
           flags: [
-            { question: "Quale dominio del blueprint d'esame è più scoperto dal deck di slide esistente del fornitore?", flag: "FLAG{WEB-APP-DOMAIN-GAP}" },
-            { question: "Quale esercitazione pratica di lab chiude quel gap per la coorte pilota?", flag: "FLAG{DVWA-STYLE-CYBER-RANGE-LAB}" },
-            { question: "Quale percentuale di superamento dell'esame di prova nella coorte pilota segnala che il bootcamp è pronto per scalare?", flag: "FLAG{80-PERCENT}" }
+            { question: "Quale dominio del blueprint d'esame è più scoperto dal deck di slide esistente del fornitore?" },
+            { question: "Quale esercitazione pratica di lab chiude quel gap per la coorte pilota?" },
+            { question: "Quale percentuale di superamento dell'esame di prova nella coorte pilota segnala che il bootcamp è pronto per scalare?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2507,9 +2509,9 @@
           skillIdx: [2, 5, 6],
           knowledgeIdx: [4, 2, 9],
           flags: [
-            { question: "Quale porta aperta viola la checklist di hardening e deve essere chiusa?", flag: "FLAG{PORT-23-TELNET}" },
-            { question: "Quale CVE nella lista delle patch resta non applicata dopo il primo passaggio?", flag: "FLAG{CVE-2024-6387}" },
-            { question: "Quale risultato della nuova scansione confirma che il server ora soddisfa la baseline?", flag: "FLAG{ZERO-HIGH-FINDINGS}" }
+            { question: "Quale porta aperta viola la checklist di hardening e deve essere chiusa?" },
+            { question: "Quale CVE nella lista delle patch resta non applicata dopo il primo passaggio?" },
+            { question: "Quale risultato della nuova scansione confirma che il server ora soddisfa la baseline?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2523,9 +2525,9 @@
           skillIdx: [1, 3, 0],
           knowledgeIdx: [3, 4, 10],
           flags: [
-            { question: "Quale pattern di traffico legittimo è stato segnalato come falso positivo dal set di regole predefinito?", flag: "FLAG{API-WEBHOOK-FALSE-POSITIVE}" },
-            { question: "Quale pattern di attacco nei log della settimana scorsa viene ora correttamente bloccato dal set di regole calibrato?", flag: "FLAG{SQLI-UNION-SELECT}" },
-            { question: "Quale metrica di performance confirma che il WAF non sta aggiungendo una latenza inaccettabile?", flag: "FLAG{P95-LATENCY-UNDER-50MS}" }
+            { question: "Quale pattern di traffico legittimo è stato segnalato come falso positivo dal set di regole predefinito?" },
+            { question: "Quale pattern di attacco nei log della settimana scorsa viene ora correttamente bloccato dal set di regole calibrato?" },
+            { question: "Quale metrica di performance confirma che il WAF non sta aggiungendo una latenza inaccettabile?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2689,9 +2691,9 @@
           skillIdx: [1, 5, 3],
           knowledgeIdx: [0, 1],
           flags: [
-            { question: "Quale nome di scheduled task crea il campione per persistere tra i riavvii?", flag: "FLAG{SYSHEALTHCHECK-TASK}" },
-            { question: "Quale dominio C2 rivela la configurazione decodificata?", flag: "FLAG{GRIDSTATUS-UPDATES-NET}" },
-            { question: "Quale famiglia di malware confermata dal match della tua regola YARA?", flag: "FLAG{COBALT-LOADER}" }
+            { question: "Quale nome di scheduled task crea il campione per persistere tra i riavvii?" },
+            { question: "Quale dominio C2 rivela la configurazione decodificata?" },
+            { question: "Quale famiglia di malware confermata dal match della tua regola YARA?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2705,9 +2707,9 @@
           skillIdx: [0, 2, 5],
           knowledgeIdx: [0, 1, 4],
           flags: [
-            { question: "Quale parametro della funzione il tuo PoC fa andare in overflow per ottenere il controllo?", flag: "FLAG{MQTT-TOPIC-LEN-OVERFLOW}" },
-            { question: "Quale severità assegni alla falla nel tuo report d'impatto?", flag: "FLAG{CRITICAL-RCE}" },
-            { question: "Quanti giorni concede al maintainer la tua timeline di coordinated disclosure prima della pubblicazione?", flag: "FLAG{90-DAY-DISCLOSURE}" }
+            { question: "Quale parametro della funzione il tuo PoC fa andare in overflow per ottenere il controllo?" },
+            { question: "Quale severità assegni alla falla nel tuo report d'impatto?" },
+            { question: "Quanti giorni concede al maintainer la tua timeline di coordinated disclosure prima della pubblicazione?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2826,9 +2828,9 @@
           skillIdx: [1, 0],
           knowledgeIdx: [0, 1],
           flags: [
-            { question: "Quale valore hash conferma che la tua immagine corrisponde bit-per-bit al disco originale?", flag: "FLAG{SHA256-MATCH-VERIFIED}" },
-            { question: "Quale voce di log del write-blocker conferma che nessuna scrittura ha mai raggiunto il disco di origine?", flag: "FLAG{WRITE-BLOCKER-LOG-CLEAN}" },
-            { question: "Quale campo della chain of custody, se lasciato vuoto, permetterebbe alla difesa di contestare in seguito la prova?", flag: "FLAG{EVIDENCE-CUSTODIAN-SIGNATURE}" }
+            { question: "Quale valore hash conferma che la tua immagine corrisponde bit-per-bit al disco originale?" },
+            { question: "Quale voce di log del write-blocker conferma che nessuna scrittura ha mai raggiunto il disco di origine?" },
+            { question: "Quale campo della chain of custody, se lasciato vuoto, permetterebbe alla difesa di contestare in seguito la prova?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2842,9 +2844,9 @@
           skillIdx: [2, 4],
           knowledgeIdx: [2, 10, 9],
           flags: [
-            { question: "Quale numero di serie del dispositivo USB appare nel registro subito prima che i file venissero copiati?", flag: "FLAG{USB-SERIAL-7F3A91}" },
-            { question: "Quale timestamp di prefetch/shimcache mostra quando è stato effettivamente eseguito il tool di archiviazione?", flag: "FLAG{ARCHIVER-RUN-2331-PREFETCH}" },
-            { question: "Quale dominio mostra la cronologia del browser subito dopo la creazione dell'archivio?", flag: "FLAG{PERSONALCLOUD-UPLOAD-DOMAIN}" }
+            { question: "Quale numero di serie del dispositivo USB appare nel registro subito prima che i file venissero copiati?" },
+            { question: "Quale timestamp di prefetch/shimcache mostra quando è stato effettivamente eseguito il tool di archiviazione?" },
+            { question: "Quale dominio mostra la cronologia del browser subito dopo la creazione dell'archivio?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -2950,9 +2952,9 @@
           skillIdx: [0, 1],
           knowledgeIdx: [0, 4],
           flags: [
-            { question: "Quale asset dell'inventario ottiene il punteggio più alto di probabilità per impatto?", flag: "FLAG{HMI-WORKSTATION-HIGH-RISK}" },
-            { question: "Quale classe di vulnerabilità domina i risultati della scansione sulla rete di sottostazioni?", flag: "FLAG{UNPATCHED-FIRMWARE}" },
-            { question: "Quale livello di rischio assegna la tua valutazione ISO/IEC 27005 all'asset più critico?", flag: "FLAG{RISK-LEVEL-CRITICAL}" }
+            { question: "Quale asset dell'inventario ottiene il punteggio più alto di probabilità per impatto?" },
+            { question: "Quale classe di vulnerabilità domina i risultati della scansione sulla rete di sottostazioni?" },
+            { question: "Quale livello di rischio assegna la tua valutazione ISO/IEC 27005 all'asset più critico?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -2966,9 +2968,9 @@
           skillIdx: [2, 4],
           knowledgeIdx: [5, 7, 6],
           flags: [
-            { question: "Quale requisito della baseline di controllo non soddisfa la configurazione della VPN?", flag: "FLAG{MFA-NOT-ENFORCED}" },
-            { question: "Quale livello di rischio residuo rimane dopo le mitigazioni che raccomandi?", flag: "FLAG{RESIDUAL-RISK-MODERATE}" },
-            { question: "Quale decisione di autorizzazione raccomanda il tuo pacchetto al business owner?", flag: "FLAG{AUTHORIZE-WITH-CONDITIONS}" }
+            { question: "Quale requisito della baseline di controllo non soddisfa la configurazione della VPN?" },
+            { question: "Quale livello di rischio residuo rimane dopo le mitigazioni che raccomandi?" },
+            { question: "Quale decisione di autorizzazione raccomanda il tuo pacchetto al business owner?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -3188,9 +3190,9 @@
           skillIdx: [1, 2],
           knowledgeIdx: [5, 4],
           flags: [
-            { question: "In quale zona di fiducia va collocato il gateway degli strumenti di laboratorio?", flag: "FLAG{OT-DMZ-ZONE}" },
-            { question: "Quale controllo di segmentazione separa la zona dei dati clinici dalla zona IT generale?", flag: "FLAG{MICRO-SEGMENTATION-FIREWALL}" },
-            { question: "A quale livello SABSA corrisponde il tuo diagramma quando un revisore chiede perché questo controllo e non un altro?", flag: "FLAG{LOGICAL-ARCHITECTURE-LAYER}" }
+            { question: "In quale zona di fiducia va collocato il gateway degli strumenti di laboratorio?" },
+            { question: "Quale controllo di segmentazione separa la zona dei dati clinici dalla zona IT generale?" },
+            { question: "A quale livello SABSA corrisponde il tuo diagramma quando un revisore chiede perché questo controllo e non un altro?" }
           ],
           difficulty: "Base",
           duration: "~1.5h"
@@ -3204,9 +3206,9 @@
           skillIdx: [6, 5],
           knowledgeIdx: [3, 13],
           flags: [
-            { question: "Quale tecnica di privacy-enhancing usa la tua architettura per impedire la re-identificazione?", flag: "FLAG{DIFFERENTIAL-PRIVACY-LAYER}" },
-            { question: "Quale componente elimina la tua architettura per rientrare nel budget approvato senza riaprire il rischio di re-identificazione?", flag: "FLAG{SCOPE-CUT-REALTIME-DASHBOARD}" },
-            { question: "Quale approvazione dà il comitato direttivo prima che inizi la costruzione?", flag: "FLAG{ARCHITECTURE-BASELINE-APPROVED}" }
+            { question: "Quale tecnica di privacy-enhancing usa la tua architettura per impedire la re-identificazione?" },
+            { question: "Quale componente elimina la tua architettura per rientrare nel budget approvato senza riaprire il rischio di re-identificazione?" },
+            { question: "Quale approvazione dà il comitato direttivo prima che inizi la costruzione?" }
           ],
           difficulty: "Intermedio",
           duration: "~2.5h"
@@ -3264,9 +3266,9 @@
           skillIdx: [1, 9, 3],
           knowledgeIdx: [7, 8, 0, 1, 3],
           flags: [
-            { question: "What e-mail pattern shows up in the WHOIS registrant history for the C2 domain?", flag: "FLAG{shadowreg99-proton-mail}" },
-            { question: "Pivoting on the seed IP via passive DNS, what second domain shares its infrastructure?", flag: "FLAG{cdn-nwtraders-status-net}" },
-            { question: "What malware family does the quarantined attachment's hash resolve to?", flag: "FLAG{graphite-stealer}" }
+            { question: "What e-mail pattern shows up in the WHOIS registrant history for the C2 domain?" },
+            { question: "Pivoting on the seed IP via passive DNS, what second domain shares its infrastructure?" },
+            { question: "What malware family does the quarantined attachment's hash resolve to?" }
           ],
           difficulty: "Beginner",
           duration: "~2h",
@@ -3283,9 +3285,9 @@
           skillIdx: [2, 6],
           knowledgeIdx: [9, 10, 11],
           flags: [
-            { question: "Which MITRE ATT&CK technique ID covers the phishing attachment used for initial access?", flag: "FLAG{T1566.001}" },
-            { question: "Which ATT&CK technique ID covers the registry run-key persistence you found?", flag: "FLAG{T1547.001}" },
-            { question: "Based on the TTP overlap, which candidate dossier matches this campaign?", flag: "FLAG{APT-GRAPHITE}" }
+            { question: "Which MITRE ATT&CK technique ID covers the phishing attachment used for initial access?" },
+            { question: "Which ATT&CK technique ID covers the registry run-key persistence you found?" },
+            { question: "Based on the TTP overlap, which candidate dossier matches this campaign?" }
           ],
           difficulty: "Intermediate",
           duration: "~3h"
@@ -3299,8 +3301,8 @@
           skillIdx: [4, 8],
           knowledgeIdx: [4, 5],
           flags: [
-            { question: "What is the correctly formatted STIX-style indicator for the C2 domain?", flag: "FLAG{stix-domain-name-cdn-nwtraders-status-net}" },
-            { question: "What severity tier should the board-level summary carry — Low, Medium, High or Critical?", flag: "FLAG{HIGH}" }
+            { question: "What is the correctly formatted STIX-style indicator for the C2 domain?" },
+            { question: "What severity tier should the board-level summary carry — Low, Medium, High or Critical?" }
           ],
           difficulty: "Intermediate",
           duration: "~2h"
@@ -3395,9 +3397,9 @@
           skillIdx: [5, 0, 3],
           knowledgeIdx: [2, 6, 0],
           flags: [
-            { question: "Which alert ID is the true positive that needs escalation?", flag: "FLAG{ALERT-00417}" },
-            { question: "What account shows the impossible-travel login pattern behind the failed-login spike?", flag: "FLAG{svc-backup-eu}" },
-            { question: "What process name triggered the blocked outbound connection?", flag: "FLAG{powershell.exe-encoded-cmd}" }
+            { question: "Which alert ID is the true positive that needs escalation?" },
+            { question: "What account shows the impossible-travel login pattern behind the failed-login spike?" },
+            { question: "What process name triggered the blocked outbound connection?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -3411,9 +3413,9 @@
           skillIdx: [2, 1, 0],
           knowledgeIdx: [7, 5, 4, 8],
           flags: [
-            { question: "What CVE on the first host did the attacker exploit for initial access?", flag: "FLAG{CVE-2023-21554}" },
-            { question: "Which second host shows SMB lateral-movement artefacts?", flag: "FLAG{WKS-FIN-114}" },
-            { question: "What C2 domain must be blocked at the firewall to contain the channel?", flag: "FLAG{update-riverstone-cdn-net}" }
+            { question: "What CVE on the first host did the attacker exploit for initial access?" },
+            { question: "Which second host shows SMB lateral-movement artefacts?" },
+            { question: "What C2 domain must be blocked at the firewall to contain the channel?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -3507,11 +3509,11 @@
           skillIdx: [9],
           knowledgeIdx: [3, 4, 9],
           flags: [
-            { question: "Which specific CVE affects OpenSSH 7.2p2, allowing a pre-authentication denial of service via an excessively long password?", flag: "FLAG{CVE-2016-6515}" },
-            { question: "According to NVD, this CVE is remotely exploitable, requires no privileges or user interaction, and impacts only availability (no data impact). Which CVSS v3 base vector describes it?", flag: "FLAG{AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H}" },
-            { question: "Which specific CVE affects Apache 2.4.17/2.4.18 with mod_http2 enabled, allowing a denial of service via HTTP/2 flow-control window manipulation?", flag: "FLAG{CVE-2016-1546}" },
-            { question: "This CVE is remotely exploitable, requires no privileges or user interaction, but has high attack complexity, with impact limited to availability. Which CVSS v3 base vector describes it?", flag: "FLAG{AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H}" },
-            { question: "Converting the two CVSS v3 vectors you just derived into their numeric base scores (e.g. via the official CVSS v3 calculator), what is the exact base score of the service that should be prioritised first in the remediation report?", flag: "FLAG{7.5}" }
+            { question: "Which specific CVE affects OpenSSH 7.2p2, allowing a pre-authentication denial of service via an excessively long password?" },
+            { question: "According to NVD, this CVE is remotely exploitable, requires no privileges or user interaction, and impacts only availability (no data impact). Which CVSS v3 base vector describes it?" },
+            { question: "Which specific CVE affects Apache 2.4.17/2.4.18 with mod_http2 enabled, allowing a denial of service via HTTP/2 flow-control window manipulation?" },
+            { question: "This CVE is remotely exploitable, requires no privileges or user interaction, but has high attack complexity, with impact limited to availability. Which CVSS v3 base vector describes it?" },
+            { question: "Converting the two CVSS v3 vectors you just derived into their numeric base scores (e.g. via the official CVSS v3 calculator), what is the exact base score of the service that should be prioritised first in the remediation report?" }
           ],
           difficulty: "Beginner",
           duration: "~2.5h-3h",
@@ -3528,11 +3530,11 @@
           skillIdx: [7, 8],
           knowledgeIdx: [7, 10],
           flags: [
-            { question: "Running ssh-audit against meridian-web01's OpenSSH 7.2p2, which host-key algorithm is flagged [fail] for using elliptic curves suspected of being backdoored by the NSA?", flag: "FLAG{ECDSA-SHA2-NISTP256}" },
-            { question: "You scan meridian-web01's web ports and find 80 open but 443 closed. For a PCI DSS-scoped retailer, what security control is therefore completely missing from the customer-facing site?", flag: "FLAG{NO-TLS}" },
-            { question: "Auditing meridian-web01's HTTP response headers with nikto, the warning flags a deprecated security header and recommends a Content-Security-Policy instead. What's the exact name of the header that's actually missing (not the alternative mechanism nikto suggests)?", flag: "FLAG{X-FRAME-OPTIONS}" },
-            { question: "Running content discovery against meridian-web01, you find a default Apache diagnostic endpoint that was never disabled after installation, exposing live connection and worker data. What is its path?", flag: "FLAG{SERVER-STATUS}" },
-            { question: "You've collected four findings in this lab. Two are configuration gaps under NIST SP 800-53's System and Information Integrity (SI) family - but one is about protecting data in transit and belongs to a different family entirely. Which one?", flag: "FLAG{SC}" }
+            { question: "Running ssh-audit against meridian-web01's OpenSSH 7.2p2, which host-key algorithm is flagged [fail] for using elliptic curves suspected of being backdoored by the NSA?" },
+            { question: "You scan meridian-web01's web ports and find 80 open but 443 closed. For a PCI DSS-scoped retailer, what security control is therefore completely missing from the customer-facing site?" },
+            { question: "Auditing meridian-web01's HTTP response headers with nikto, the warning flags a deprecated security header and recommends a Content-Security-Policy instead. What's the exact name of the header that's actually missing (not the alternative mechanism nikto suggests)?" },
+            { question: "Running content discovery against meridian-web01, you find a default Apache diagnostic endpoint that was never disabled after installation, exposing live connection and worker data. What is its path?" },
+            { question: "You've collected four findings in this lab. Two are configuration gaps under NIST SP 800-53's System and Information Integrity (SI) family - but one is about protecting data in transit and belongs to a different family entirely. Which one?" }
           ],
           difficulty: "Beginner",
           duration: "~2h-2.5h"
@@ -3546,10 +3548,10 @@
           skillIdx: [6, 8],
           knowledgeIdx: [9, 10],
           flags: [
-            { question: "Scanning all ports on meridian-web01 you find a new service listening on 3306. Which exact MySQL version does the banner identify?", flag: "FLAG{5.7.17}" },
-            { question: "Which specific CVE affects MySQL 5.7.17, allowing a pre-authentication denial of service via a malformed authentication packet? In the notes, also jot down how an attacker could exploit it to cause damage to Meridian.", flag: "FLAG{CVE-2017-3599}" },
-            { question: "An audit script (mysql-empty-password) reveals an account with no password set. Which one?", flag: "FLAG{ROOT}" },
-            { question: "You have two open findings on this service: the DoS CVE (availability) and the root account with no password (full access to order data). Which one would you lead with in the executive summary to the CEO?", flag: "FLAG{EMPTY-ROOT-PASSWORD}" }
+            { question: "Scanning all ports on meridian-web01 you find a new service listening on 3306. Which exact MySQL version does the banner identify?" },
+            { question: "Which specific CVE affects MySQL 5.7.17, allowing a pre-authentication denial of service via a malformed authentication packet? In the notes, also jot down how an attacker could exploit it to cause damage to Meridian." },
+            { question: "An audit script (mysql-empty-password) reveals an account with no password set. Which one?" },
+            { question: "You have two open findings on this service: the DoS CVE (availability) and the root account with no password (full access to order data). Which one would you lead with in the executive summary to the CEO?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h-2h"
@@ -3563,8 +3565,8 @@
           skillIdx: [7],
           knowledgeIdx: [7],
           flags: [
-            { question: "After generating mitmproxy's CA certificate, trusting it on your system, and routing traffic to SharpenTool-target through the proxy, what value shows up in the response header once the HTTPS traffic is decrypted?", flag: "FLAG{TOOLKIT-VERIFIED}" },
-            { question: "Generating a tailored wordlist with cewl from SharpenTool-target's own site content and using it with gobuster for content discovery, what hidden endpoint - never linked from any page, unreachable with a generic wordlist - do you uncover?", flag: "FLAG{ZEPHYRION-STATUS}" }
+            { question: "After generating mitmproxy's CA certificate, trusting it on your system, and routing traffic to SharpenTool-target through the proxy, what value shows up in the response header once the HTTPS traffic is decrypted?" },
+            { question: "Generating a tailored wordlist with cewl from SharpenTool-target's own site content and using it with gobuster for content discovery, what hidden endpoint - never linked from any page, unreachable with a generic wordlist - do you uncover?" }
           ],
           difficulty: "Intermediate",
           duration: "~1.5h-2h"
@@ -3578,10 +3580,10 @@
           skillIdx: [7, 9],
           knowledgeIdx: [7, 9],
           flags: [
-            { question: "meridian-web01's robots.txt lists more than one Disallow entry. Which of those directories actually exists on the server, and was therefore left exposed by the latest release?", flag: "FLAG{/legacy-build/}" },
-            { question: "Inside that directory you find a single file, left behind by mistake from an old build system and served as plain text instead of being executed. What is its full name, extension included?", flag: "FLAG{catalog-connector.php.bak}" },
-            { question: "That file is the old PHP code for the database connector. What plaintext password do you find hard-coded there, tied to the catalog_ro account?", flag: "FLAG{Catal0g_RO_2024!}" },
-            { question: "Comparing this finding with a credential leak that had granted write access to the catalog database, which single property of the catalog_ro account lowers the severity you assign in your report?", flag: "FLAG{READ-ONLY}" }
+            { question: "meridian-web01's robots.txt lists more than one Disallow entry. Which of those directories actually exists on the server, and was therefore left exposed by the latest release?" },
+            { question: "Inside that directory you find a single file, left behind by mistake from an old build system and served as plain text instead of being executed. What is its full name, extension included?" },
+            { question: "That file is the old PHP code for the database connector. What plaintext password do you find hard-coded there, tied to the catalog_ro account?" },
+            { question: "Comparing this finding with a credential leak that had granted write access to the catalog database, which single property of the catalog_ro account lowers the severity you assign in your report?" }
           ],
           difficulty: "Beginner",
           duration: "~1h-1.5h"
@@ -3595,9 +3597,9 @@
           skillIdx: [7, 8],
           knowledgeIdx: [3, 9],
           flags: [
-            { question: "Write the exact value of the filename parameter you used to get a file served from outside the photos folder.", flag: "FLAG{..%252f..%252f..%252fetc/passwd}" },
-            { question: "In the contents of /etc/passwd you retrieve, which system account has an interactive shell (/bin/bash) when it should have a non-interactive one, making any future compromise of that account more dangerous?", flag: "FLAG{www-data}" },
-            { question: "Comparing this finding with a variant of the same endpoint that had also allowed arbitrary file writes on the server, which other property of the CIA triad would be involved, beyond the Confidentiality already lost here?", flag: "FLAG{INTEGRITY}" }
+            { question: "Write the exact value of the filename parameter you used to get a file served from outside the photos folder." },
+            { question: "In the contents of /etc/passwd you retrieve, which system account has an interactive shell (/bin/bash) when it should have a non-interactive one, making any future compromise of that account more dangerous?" },
+            { question: "Comparing this finding with a variant of the same endpoint that had also allowed arbitrary file writes on the server, which other property of the CIA triad would be involved, beyond the Confidentiality already lost here?" }
           ],
           difficulty: "Intermediate",
           duration: "~1.5h-2h"
@@ -3611,9 +3613,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "Write the exact value of the stockApi parameter you used to open the internal panel.", flag: "FLAG{http://127.1/magazzino-%2569nterno}" },
-            { question: "Once inside the internal panel, which service credential do you find exposed?", flag: "FLAG{sk_stock_7f3a9c2b}" },
-            { question: "If that endpoint, besides reading, had also allowed flooding an internal system with requests, which other property of the CIA triad would come into play, beyond the Confidentiality already lost here?", flag: "FLAG{AVAILABILITY}" }
+            { question: "Write the exact value of the stockApi parameter you used to open the internal panel." },
+            { question: "Once inside the internal panel, which service credential do you find exposed?" },
+            { question: "If that endpoint, besides reading, had also allowed flooding an internal system with requests, which other property of the CIA triad would come into play, beyond the Confidentiality already lost here?" }
           ],
           difficulty: "Intermediate",
           duration: "~1.5h-2h"
@@ -3627,9 +3629,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "In the second response you received, write the name of the method that appears in the server's error message.", flag: "FLAG{GPOST}" },
-            { question: "The error response reveals which of the two servers actually processed the malformed request. What's the Server header's value in that response?", flag: "FLAG{Apache/2.4.18 (Ubuntu)}" },
-            { question: "This disagreement lets the back-end execute content the user never actually sent in that form. Which CIA triad property is violated, other than Confidentiality and Availability already seen in the other labs?", flag: "FLAG{INTEGRITY}" }
+            { question: "In the second response you received, write the name of the method that appears in the server's error message." },
+            { question: "The error response reveals which of the two servers actually processed the malformed request. What's the Server header's value in that response?" },
+            { question: "This disagreement lets the back-end execute content the user never actually sent in that form. Which CIA triad property is violated, other than Confidentiality and Availability already seen in the other labs?" }
           ],
           difficulty: "Intermediate",
           duration: "~1.5h-2h"
@@ -3643,9 +3645,9 @@
           skillIdx: [7, 8, 9],
           knowledgeIdx: [4, 9],
           flags: [
-            { question: "What is the absolute path of the file the server reads during the attack?", flag: "FLAG{/etc/meridian/node-id}" },
-            { question: "In your listener's log, which IP address downloaded the DTD?", flag: "FLAG{203.0.113.10}" },
-            { question: "What is the content of the exfiltrated file?", flag: "FLAG{meridian-web01}" }
+            { question: "What is the absolute path of the file the server reads during the attack?" },
+            { question: "In your listener's log, which IP address downloaded the DTD?" },
+            { question: "What is the content of the exfiltrated file?" }
           ],
           difficulty: "Advanced",
           duration: "~2h-2.5h"
@@ -3659,9 +3661,9 @@
           skillIdx: [2, 3],
           knowledgeIdx: [0],
           flags: [
-            { question: "What is the plaintext password behind the recovered admin hash 5f4dcc3b5aa765d61d8327deb882cf99?", flag: "FLAG{password}" },
-            { question: "Which HTTP parameter on the admin login form is vulnerable to injection once you are testing authenticated?", flag: "FLAG{search}" },
-            { question: "What single technique (info leakage via ___) let you find the backup file in the first place?", flag: "FLAG{DIRECTORY-LISTING}" }
+            { question: "What is the plaintext password behind the recovered admin hash 5f4dcc3b5aa765d61d8327deb882cf99?" },
+            { question: "Which HTTP parameter on the admin login form is vulnerable to injection once you are testing authenticated?" },
+            { question: "What single technique (info leakage via ___) let you find the backup file in the first place?" }
           ],
           difficulty: "Intermediate",
           duration: "~4h",
@@ -3678,9 +3680,9 @@
           skillIdx: [0, 4, 10],
           knowledgeIdx: [6, 8],
           flags: [
-            { question: "What does the application's hidden debug endpoint return once your script reaches it?", flag: "FLAG{DEBUG-MODE-ON}" },
-            { question: "Which text encoding does the custom protocol use that your script has to replicate to be understood by the server?", flag: "FLAG{BASE64}" },
-            { question: "What value does the server return once your script authenticates without a valid password?", flag: "FLAG{ACCESS-GRANTED}" }
+            { question: "What does the application's hidden debug endpoint return once your script reaches it?" },
+            { question: "Which text encoding does the custom protocol use that your script has to replicate to be understood by the server?" },
+            { question: "What value does the server return once your script authenticates without a valid password?" }
           ],
           difficulty: "Intermediate",
           duration: "~3h"
@@ -3694,9 +3696,9 @@
           skillIdx: [6, 8],
           knowledgeIdx: [5, 11],
           flags: [
-            { question: "Which section must appear first in a signed Rules of Engagement document, before any testing starts?", flag: "FLAG{AUTHORISATION}" },
-            { question: "What CVSS v3 score would you assign the chained finding from Breaking In, rounded to one decimal?", flag: "FLAG{8.8}" },
-            { question: "What single word should open an executive summary line so a board member reads the risk, not the jargon?", flag: "FLAG{IMPACT}" }
+            { question: "Which section must appear first in a signed Rules of Engagement document, before any testing starts?" },
+            { question: "What CVSS v3 score would you assign the chained finding from Breaking In, rounded to one decimal?" },
+            { question: "What single word should open an executive summary line so a board member reads the risk, not the jargon?" }
           ],
           difficulty: "Intermediate",
           duration: "~3h"
@@ -3710,9 +3712,9 @@
           skillIdx: [2, 3, 4],
           knowledgeIdx: [2],
           flags: [
-            { question: "Which technique pulls password hashes straight from the domain controller's replication interface, never touching LSASS?", flag: "FLAG{DCSYNC}" },
-            { question: "What is the name of the stale service account that gives you your first foothold?", flag: "FLAG{svc-backup-2019}" },
-            { question: "How many authentication attempts per hour must you stay under to remain invisible to the EDR, per the leaked runbook?", flag: "FLAG{50}" }
+            { question: "Which technique pulls password hashes straight from the domain controller's replication interface, never touching LSASS?" },
+            { question: "What is the name of the stale service account that gives you your first foothold?" },
+            { question: "How many authentication attempts per hour must you stay under to remain invisible to the EDR, per the leaked runbook?" }
           ],
           difficulty: "Advanced",
           duration: "~6h",
@@ -3729,9 +3731,9 @@
           skillIdx: [1],
           knowledgeIdx: [0],
           flags: [
-            { question: "Which pretext gets the highest simulated click-through: an invoice, an HR notice, or an IT password-reset warning?", flag: "FLAG{IT-PASSWORD-RESET}" },
-            { question: "What credential does your fake login page harvest first?", flag: "FLAG{FINANCE-SSO}" },
-            { question: "Which internal system does the harvested credential grant access to first?", flag: "FLAG{EXPENSE-PORTAL}" }
+            { question: "Which pretext gets the highest simulated click-through: an invoice, an HR notice, or an IT password-reset warning?" },
+            { question: "What credential does your fake login page harvest first?" },
+            { question: "Which internal system does the harvested credential grant access to first?" }
           ],
           difficulty: "Advanced",
           duration: "~3h"
@@ -3745,9 +3747,9 @@
           skillIdx: [9],
           knowledgeIdx: [1],
           flags: [
-            { question: "Which protocol exposed at the IT/OT boundary has no authentication by design?", flag: "FLAG{MODBUS}" },
-            { question: "What passive fingerprinting method identifies the exposed controller without sending it any commands?", flag: "FLAG{BANNER-GRAB}" },
-            { question: "What single control change at the boundary firewall would close the gap you found?", flag: "FLAG{SEGMENT-VLAN}" }
+            { question: "Which protocol exposed at the IT/OT boundary has no authentication by design?" },
+            { question: "What passive fingerprinting method identifies the exposed controller without sending it any commands?" },
+            { question: "What single control change at the boundary firewall would close the gap you found?" }
           ],
           difficulty: "Advanced",
           duration: "~4h"
@@ -3763,9 +3765,9 @@
           skillIdx: [2, 10],
           knowledgeIdx: [9, 8],
           flags: [
-            { question: "An endpoint returns another customer's invoice when you change the numeric id in the URL. Which OWASP API Security Top 10 (2023) category is this?", flag: "FLAG{BOLA}" },
-            { question: "The login API issues a JWT. Which 'alg' header value, if the server accepts it, lets you forge a valid token without the signing key?", flag: "FLAG{NONE}" },
-            { question: "A single quote in the product-search parameter throws a database error. What vulnerability class does that confirm?", flag: "FLAG{SQL-INJECTION}" }
+            { question: "An endpoint returns another customer's invoice when you change the numeric id in the URL. Which OWASP API Security Top 10 (2023) category is this?" },
+            { question: "The login API issues a JWT. Which 'alg' header value, if the server accepts it, lets you forge a valid token without the signing key?" },
+            { question: "A single quote in the product-search parameter throws a database error. What vulnerability class does that confirm?" }
           ],
           difficulty: "Intermediate",
           duration: "~4h",
@@ -3784,9 +3786,9 @@
           skillIdx: [2, 3],
           knowledgeIdx: [3, 4],
           flags: [
-            { question: "You request service tickets for accounts that have a Service Principal Name set, then crack them offline. What is this technique called?", flag: "FLAG{KERBEROASTING}" },
-            { question: "A certificate template allows an enrollee-supplied subject plus a client-authentication EKU for any user. Which AD CS escalation (ESCx) is this?", flag: "FLAG{ESC1}" },
-            { question: "You authenticate to a second host by replaying a captured NTLM hash, never cracking it. Name the technique.", flag: "FLAG{PASS-THE-HASH}" }
+            { question: "You request service tickets for accounts that have a Service Principal Name set, then crack them offline. What is this technique called?" },
+            { question: "A certificate template allows an enrollee-supplied subject plus a client-authentication EKU for any user. Which AD CS escalation (ESCx) is this?" },
+            { question: "You authenticate to a second host by replaying a captured NTLM hash, never cracking it. Name the technique." }
           ],
           difficulty: "Advanced",
           duration: "~5h",
@@ -3805,9 +3807,9 @@
           skillIdx: [2, 9],
           knowledgeIdx: [9, 2],
           flags: [
-            { question: "A public bucket exposes a config file with long-term credentials. Which four-character prefix identifies an AWS access key ID?", flag: "FLAG{AKIA}" },
-            { question: "From a vulnerable server you pull temporary role credentials. Which IP address hosts the cloud instance metadata service?", flag: "FLAG{169.254.169.254}" },
-            { question: "You escalate by attaching an administrator policy to your own identity. Which IAM action makes that possible?", flag: "FLAG{ATTACH-USER-POLICY}" }
+            { question: "A public bucket exposes a config file with long-term credentials. Which four-character prefix identifies an AWS access key ID?" },
+            { question: "From a vulnerable server you pull temporary role credentials. Which IP address hosts the cloud instance metadata service?" },
+            { question: "You escalate by attaching an administrator policy to your own identity. Which IAM action makes that possible?" }
           ],
           difficulty: "Advanced",
           duration: "~4h",
@@ -3827,9 +3829,9 @@
           skillIdx: [6, 8],
           knowledgeIdx: [2, 5, 11],
           flags: [
-            { question: "A DORA threat-led penetration test (TLPT) follows which European framework's methodology?", flag: "FLAG{TIBER-EU}" },
-            { question: "How many independent, accredited providers does a TLPT require — one for threat intelligence and one for red teaming?", flag: "FLAG{TWO}" },
-            { question: "Which small internal group is the only one that knows the test is running and stays in control of it end to end?", flag: "FLAG{WHITE-TEAM}" }
+            { question: "A DORA threat-led penetration test (TLPT) follows which European framework's methodology?" },
+            { question: "How many independent, accredited providers does a TLPT require — one for threat intelligence and one for red teaming?" },
+            { question: "Which small internal group is the only one that knows the test is running and stays in control of it end to end?" }
           ],
           difficulty: "Advanced",
           duration: "~8h",
@@ -3880,9 +3882,9 @@
           skillIdx: [0, 6, 1],
           knowledgeIdx: [4, 0, 2],
           flags: [
-            { question: "Which Annex A control reference does the evidence gap map to?", flag: "FLAG{A.5.15}" },
-            { question: "Whose account was never revoked after their last working day?", flag: "FLAG{j.alder-fin-ops}" },
-            { question: "What nonconformity classification should this finding carry — Minor or Major?", flag: "FLAG{MINOR}" }
+            { question: "Which Annex A control reference does the evidence gap map to?" },
+            { question: "Whose account was never revoked after their last working day?" },
+            { question: "What nonconformity classification should this finding carry — Minor or Major?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -3896,9 +3898,9 @@
           skillIdx: [3, 4, 5],
           knowledgeIdx: [3, 5, 1],
           flags: [
-            { question: "Which ISO/IEC 27001 Annex A control does the recurring access-review gap breach?", flag: "FLAG{A.5.18}" },
-            { question: "Should the vendor due-diligence gap be classified as Minor or Major?", flag: "FLAG{MAJOR}" },
-            { question: "What ISO/IEC 27001 clause governs how you justify excluding the newly acquired, not-yet-integrated subsidiary from this audit's scope?", flag: "FLAG{CLAUSE-4.3}" }
+            { question: "Which ISO/IEC 27001 Annex A control does the recurring access-review gap breach?" },
+            { question: "Should the vendor due-diligence gap be classified as Minor or Major?" },
+            { question: "What ISO/IEC 27001 clause governs how you justify excluding the newly acquired, not-yet-integrated subsidiary from this audit's scope?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -3998,9 +4000,9 @@
           skillIdx: [6, 0, 4],
           knowledgeIdx: [3, 0, 2],
           flags: [
-            { question: "Which article of the amendment introduces the new breach-notification deadline?", flag: "FLAG{ART-12}" },
-            { question: "Which current data flow has no documented legal basis under the new rules?", flag: "FLAG{MARKETING-EMAIL-LIST}" },
-            { question: "What's the new notification deadline the checklist must enforce, in hours?", flag: "FLAG{72H}" }
+            { question: "Which article of the amendment introduces the new breach-notification deadline?" },
+            { question: "Which current data flow has no documented legal basis under the new rules?" },
+            { question: "What's the new notification deadline the checklist must enforce, in hours?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4014,9 +4016,9 @@
           skillIdx: [3, 1, 4],
           knowledgeIdx: [4, 3, 1],
           flags: [
-            { question: "Which processing activity in the app triggers the mandatory DPIA threshold?", flag: "FLAG{PROFILING-FOR-PERSONALISED-OFFERS}" },
-            { question: "What mitigation brings the residual risk down to an acceptable level?", flag: "FLAG{OPT-IN-PSEUDONYMISATION}" },
-            { question: "If customers don't explicitly consent, what GDPR Art. 6 legal basis could still justify the profiling?", flag: "FLAG{LEGITIMATE-INTEREST}" }
+            { question: "Which processing activity in the app triggers the mandatory DPIA threshold?" },
+            { question: "What mitigation brings the residual risk down to an acceptable level?" },
+            { question: "If customers don't explicitly consent, what GDPR Art. 6 legal basis could still justify the profiling?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4119,9 +4121,9 @@
           skillIdx: [4, 7, 8],
           knowledgeIdx: [0, 5, 3],
           flags: [
-            { question: "Which slide-deck section needs the most adaptation for this non-technical audience?", flag: "FLAG{TECHNICAL-JARGON-SLIDE}" },
-            { question: "What quick in-session check confirms whether the message landed?", flag: "FLAG{LIVE-POLL-QUIZ}" },
-            { question: "What metric proves the session's effectiveness a week later?", flag: "FLAG{PHISHING-CLICK-RATE-DROP}" }
+            { question: "Which slide-deck section needs the most adaptation for this non-technical audience?" },
+            { question: "What quick in-session check confirms whether the message landed?" },
+            { question: "What metric proves the session's effectiveness a week later?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4135,9 +4137,9 @@
           skillIdx: [1, 2, 3],
           knowledgeIdx: [1, 2, 6],
           flags: [
-            { question: "Which exam-blueprint domain is most under-covered by the provider's existing slide deck?", flag: "FLAG{WEB-APP-DOMAIN-GAP}" },
-            { question: "What hands-on lab exercise closes that gap for the pilot cohort?", flag: "FLAG{DVWA-STYLE-CYBER-RANGE-LAB}" },
-            { question: "What pilot-cohort pass rate on the practice exam signals the bootcamp is ready to scale?", flag: "FLAG{80-PERCENT}" }
+            { question: "Which exam-blueprint domain is most under-covered by the provider's existing slide deck?" },
+            { question: "What hands-on lab exercise closes that gap for the pilot cohort?" },
+            { question: "What pilot-cohort pass rate on the practice exam signals the bootcamp is ready to scale?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4234,9 +4236,9 @@
           skillIdx: [2, 5, 6],
           knowledgeIdx: [4, 2, 9],
           flags: [
-            { question: "Which open port violates the hardening checklist and must be closed?", flag: "FLAG{PORT-23-TELNET}" },
-            { question: "Which CVE on the patch list is still unpatched after your first pass?", flag: "FLAG{CVE-2024-6387}" },
-            { question: "What re-scan result confirms the server now meets the baseline?", flag: "FLAG{ZERO-HIGH-FINDINGS}" }
+            { question: "Which open port violates the hardening checklist and must be closed?" },
+            { question: "Which CVE on the patch list is still unpatched after your first pass?" },
+            { question: "What re-scan result confirms the server now meets the baseline?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4250,9 +4252,9 @@
           skillIdx: [1, 3, 0],
           knowledgeIdx: [3, 4, 10],
           flags: [
-            { question: "Which legitimate traffic pattern got false-positived by the default rule set?", flag: "FLAG{API-WEBHOOK-FALSE-POSITIVE}" },
-            { question: "Which attack pattern in last week's logs does the tuned rule set now correctly block?", flag: "FLAG{SQLI-UNION-SELECT}" },
-            { question: "What performance metric confirms the WAF isn't adding unacceptable latency?", flag: "FLAG{P95-LATENCY-UNDER-50MS}" }
+            { question: "Which legitimate traffic pattern got false-positived by the default rule set?" },
+            { question: "Which attack pattern in last week's logs does the tuned rule set now correctly block?" },
+            { question: "What performance metric confirms the WAF isn't adding unacceptable latency?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4409,9 +4411,9 @@
           skillIdx: [1, 5, 3],
           knowledgeIdx: [0, 1],
           flags: [
-            { question: "What scheduled-task name does the sample create to persist across reboots?", flag: "FLAG{SYSHEALTHCHECK-TASK}" },
-            { question: "What C2 domain does the decoded configuration reveal?", flag: "FLAG{GRIDSTATUS-UPDATES-NET}" },
-            { question: "What malware family does your YARA rule match confirm?", flag: "FLAG{COBALT-LOADER}" }
+            { question: "What scheduled-task name does the sample create to persist across reboots?" },
+            { question: "What C2 domain does the decoded configuration reveal?" },
+            { question: "What malware family does your YARA rule match confirm?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4425,9 +4427,9 @@
           skillIdx: [0, 2, 5],
           knowledgeIdx: [0, 1, 4],
           flags: [
-            { question: "Which function parameter does your PoC overflow to gain control?", flag: "FLAG{MQTT-TOPIC-LEN-OVERFLOW}" },
-            { question: "What severity do you assign the flaw in your impact write-up?", flag: "FLAG{CRITICAL-RCE}" },
-            { question: "How many days does your coordinated-disclosure timeline give the maintainer before publication?", flag: "FLAG{90-DAY-DISCLOSURE}" }
+            { question: "Which function parameter does your PoC overflow to gain control?" },
+            { question: "What severity do you assign the flaw in your impact write-up?" },
+            { question: "How many days does your coordinated-disclosure timeline give the maintainer before publication?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4537,9 +4539,9 @@
           skillIdx: [1, 0],
           knowledgeIdx: [0, 1],
           flags: [
-            { question: "What hash value confirms your image matches the original drive bit-for-bit?", flag: "FLAG{SHA256-MATCH-VERIFIED}" },
-            { question: "What write-blocker log entry confirms no write ever reached the source disk?", flag: "FLAG{WRITE-BLOCKER-LOG-CLEAN}" },
-            { question: "Which chain-of-custody field, if left blank, would let the defence challenge the evidence later?", flag: "FLAG{EVIDENCE-CUSTODIAN-SIGNATURE}" }
+            { question: "What hash value confirms your image matches the original drive bit-for-bit?" },
+            { question: "What write-blocker log entry confirms no write ever reached the source disk?" },
+            { question: "Which chain-of-custody field, if left blank, would let the defence challenge the evidence later?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4553,9 +4555,9 @@
           skillIdx: [2, 4],
           knowledgeIdx: [2, 10, 9],
           flags: [
-            { question: "What USB device serial number appears in the registry right before the files were copied?", flag: "FLAG{USB-SERIAL-7F3A91}" },
-            { question: "What prefetch/shimcache timestamp shows when the archiving tool actually ran?", flag: "FLAG{ARCHIVER-RUN-2331-PREFETCH}" },
-            { question: "What domain does the browser history show right after the archive was created?", flag: "FLAG{PERSONALCLOUD-UPLOAD-DOMAIN}" }
+            { question: "What USB device serial number appears in the registry right before the files were copied?" },
+            { question: "What prefetch/shimcache timestamp shows when the archiving tool actually ran?" },
+            { question: "What domain does the browser history show right after the archive was created?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4660,9 +4662,9 @@
           skillIdx: [0, 1],
           knowledgeIdx: [0, 4],
           flags: [
-            { question: "Which asset in the inventory scores the highest for likelihood times impact?", flag: "FLAG{HMI-WORKSTATION-HIGH-RISK}" },
-            { question: "What vulnerability class dominates the scan results for the substation network?", flag: "FLAG{UNPATCHED-FIRMWARE}" },
-            { question: "What risk level does your ISO/IEC 27005 scoring assign to the top asset?", flag: "FLAG{RISK-LEVEL-CRITICAL}" }
+            { question: "Which asset in the inventory scores the highest for likelihood times impact?" },
+            { question: "What vulnerability class dominates the scan results for the substation network?" },
+            { question: "What risk level does your ISO/IEC 27005 scoring assign to the top asset?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4676,9 +4678,9 @@
           skillIdx: [2, 4],
           knowledgeIdx: [5, 7, 6],
           flags: [
-            { question: "Which control baseline requirement does the VPN configuration fail?", flag: "FLAG{MFA-NOT-ENFORCED}" },
-            { question: "What residual risk level remains after your recommended mitigations?", flag: "FLAG{RESIDUAL-RISK-MODERATE}" },
-            { question: "What authorization decision does your package recommend to the business owner?", flag: "FLAG{AUTHORIZE-WITH-CONDITIONS}" }
+            { question: "Which control baseline requirement does the VPN configuration fail?" },
+            { question: "What residual risk level remains after your recommended mitigations?" },
+            { question: "What authorization decision does your package recommend to the business owner?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -4893,9 +4895,9 @@
           skillIdx: [1, 2],
           knowledgeIdx: [5, 4],
           flags: [
-            { question: "Which trust zone does the lab-instrument gateway belong in?", flag: "FLAG{OT-DMZ-ZONE}" },
-            { question: "What segmentation control separates the clinical-data zone from the general IT zone?", flag: "FLAG{MICRO-SEGMENTATION-FIREWALL}" },
-            { question: "Which SABSA layer does your diagram map to when a reviewer asks why this control and not another?", flag: "FLAG{LOGICAL-ARCHITECTURE-LAYER}" }
+            { question: "Which trust zone does the lab-instrument gateway belong in?" },
+            { question: "What segmentation control separates the clinical-data zone from the general IT zone?" },
+            { question: "Which SABSA layer does your diagram map to when a reviewer asks why this control and not another?" }
           ],
           difficulty: "Beginner",
           duration: "~1.5h"
@@ -4909,9 +4911,9 @@
           skillIdx: [6, 5],
           knowledgeIdx: [3, 13],
           flags: [
-            { question: "Which privacy-enhancing technique does your architecture use to stop re-identification?", flag: "FLAG{DIFFERENTIAL-PRIVACY-LAYER}" },
-            { question: "What component does your architecture drop to fit the approved budget without reopening the re-identification risk?", flag: "FLAG{SCOPE-CUT-REALTIME-DASHBOARD}" },
-            { question: "What sign-off does the steering committee give before build starts?", flag: "FLAG{ARCHITECTURE-BASELINE-APPROVED}" }
+            { question: "Which privacy-enhancing technique does your architecture use to stop re-identification?" },
+            { question: "What component does your architecture drop to fit the approved budget without reopening the re-identification risk?" },
+            { question: "What sign-off does the steering committee give before build starts?" }
           ],
           difficulty: "Intermediate",
           duration: "~2.5h"
@@ -7703,12 +7705,11 @@
   function submitChallenge(card){
     if (!currentLabStage || card.classList.contains('solved')) return;
     var idx = parseInt(card.getAttribute('data-idx'), 10);
-    var obj = currentLabStage.flags[idx];
     var input = card.querySelector('.challenge-flag-input');
     var feedback = card.querySelector('.challenge-feedback');
-    var given = (input.value || '').trim().toLowerCase();
-    var expected = (obj.flag || '').trim().toLowerCase();
-    if (given && given === expected){
+    var given = (input.value || '').trim();
+    // il sito non contiene le risposte: flags.js ha solo hash, il controllo e' in flagCheck.js
+    if (given && fcCheck(FLAG_CHECKS, currentLabStage.id, idx, given)){
       card.classList.add('solved');
       feedback.textContent = '' + T('s275') + ' — flag ' + T('s276') + '.';
       feedback.className = 'challenge-feedback correct';
