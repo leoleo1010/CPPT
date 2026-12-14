@@ -12,3 +12,9 @@
 .claude-flow/daemon-state.json
 .claude-flow/daemon.pid
 .swarm/
+
+# PNG intermedi dei diagrammi (rifatti dai .drawio da tools/build_pdfs.py)
+/build/
+
+# cache di Python degli script in tools/
+__pycache__/
