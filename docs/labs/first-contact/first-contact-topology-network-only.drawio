@@ -64,8 +64,8 @@
         <mxCell id="e_router_internet" edge="1" parent="1" source="node_router" style="endArrow=none;html=1;strokeColor=#9CCC65;strokeWidth=3;dashed=1;" target="node_internet">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="lbl_router_internet" parent="1" style="text;html=1;fontSize=10;fontColor=#9CCC65;fontStyle=1;" value="NAT (solo segmento attaccante)" vertex="1">
-          <mxGeometry height="18" width="220" x="400" y="462" as="geometry" />
+        <mxCell id="lbl_router_internet" parent="1" style="text;html=1;fontSize=10;fontColor=#9CCC65;fontStyle=1;" value="NAT (solo segmento attaccante, esce da eth0)" vertex="1">
+          <mxGeometry height="18" width="260" x="400" y="462" as="geometry" />
         </mxCell>
         <mxCell id="e_router_web01" edge="1" parent="1" source="node_router" style="endArrow=none;html=1;strokeColor=#9CCC65;strokeWidth=3;" target="node_web01">
           <mxGeometry relative="1" as="geometry" />
