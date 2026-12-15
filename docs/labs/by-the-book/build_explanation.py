@@ -293,7 +293,7 @@ story.append(P('Ruoli Ansible nuovi o modificati per questo lab (<font face="Cou
                '<font face="Courier" size="10.5">Install_OpenSSH_Server</font> (versione 7.2p2 dal menu), '
                '<font face="Courier" size="10.5">Configure_VyOS_Interfaces</font>, '
                '<font face="Courier" size="10.5">Configure_VyOS_Firewall</font>, '
-               '<font face="Courier" size="10.5">Configure_NAT_Internet_Uplink</font>, '
+               '<font face="Courier" size="10.5">Configure_VyOS_NAT</font>, '
                '<font face="Courier" size="10.5">Configure_ExploitDB</font> &mdash; restano invariati rispetto a '
                'Primo contatto: vedi quel documento per il dettaglio. Percorso dei playbook effettivi: '
                '<font face="Courier" size="10.5">catalogo/lab_CPPT/by-the-book/</font>.', "Bodyc"))

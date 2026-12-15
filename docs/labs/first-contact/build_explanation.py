@@ -352,7 +352,11 @@ pb_rows2 = [
               "eth2 verso la rete Meridian (203.0.113.1/28). eth0 non viene toccato da questo ruolo: &egrave; "
               "l&#39;interfaccia di gestione del range, in DHCP, configurata dalla piattaforma stessa."]),
     body_row(["router", "Configure_VyOS_Firewall", "Configure",
-              "Regole del firewall stateful zone-based di VyOS che isolano i segmenti tra loro."]),
+              "Regole del firewall stateful zone-based di VyOS che isolano i segmenti tra loro. Parametri: "
+              "vyos_fw_allow = 198.51.100.0/24&gt;203.0.113.0/28 (l&#39;analista raggiunge il blocco target) e "
+              "198.51.100.0/24&gt;0.0.0.0/0 (l&#39;analista esce verso internet: senza questa coppia il "
+              "firewall scarterebbe il traffico prima del NAT); vyos_fw_default_action = drop, quindi il "
+              "blocco target non apre connessioni."]),
     body_row(["router", "Configure_VyOS_NAT", "Configure",
               "Abilita il NAT dal solo segmento attaccante verso internet reale, lasciando il target isolato. "
               "Il NAT esce dall&#39;interfaccia di gestione del range perch&eacute; &egrave; l&#39;unica uscita "

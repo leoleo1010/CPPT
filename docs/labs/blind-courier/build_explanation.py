@@ -148,8 +148,9 @@ story.append(P("Questo lab riusa interamente l&#39;ambiente di &ldquo;Primo cont
                "Install_Python_Lxml, l&#39;unico Install_* nuovo di questo lab. Nessuna nuova VM, ma una "
                "modifica di rete c&#39;&egrave;, ed &egrave; l&#39;unica, oltre a essere un prerequisito "
                "dell&#39;intera infrastruttura, non un dettaglio: il firewall di VyOS, che in tutti i lab "
-               "precedenti lasciava passare solo attaccante &rarr; Meridian (198.51.100.0/24&gt;203.0.113.0/28, "
-               "default drop), qui consente anche la direzione opposta (203.0.113.0/28&gt;198.51.100.0/24). "
+               "precedenti lasciava passare solo attaccante &rarr; Meridian (198.51.100.0/24&gt;203.0.113.0/28) e "
+               "l&#39;uscita dell&#39;attaccante verso internet (198.51.100.0/24&gt;0.0.0.0/0, con il NAT da "
+               "eth0), default drop, qui consente anche la direzione opposta (203.0.113.0/28&gt;198.51.100.0/24). "
                "Senza quella regola il server non potrebbe mai contattare il listener dell&#39;attaccante e la "
                "tecnica out-of-band non funzionerebbe affatto.", "Bodyc"))
 story.append(fitted_image(DIAGRAM, 160 * mm, 100 * mm))
@@ -182,7 +183,8 @@ story.extend(bullets([
     "prerequisito dell&#39;infrastruttura, non un dettaglio, perch&eacute; senza di essa l&#39;intero lab sarebbe "
     "incompletabile.",
     "<b>Configure_VyOS_Firewall</b>, l&#39;unica modifica di rete di questo lab: il firewall che in ogni altro lab "
-    "della serie lascia passare solo attaccante &rarr; Meridian qui consente anche la direzione opposta, perch&eacute; "
+    "della serie lascia passare solo attaccante &rarr; Meridian (pi&ugrave; l&#39;uscita dell&#39;attaccante verso "
+    "internet) qui consente anche la direzione opposta, perch&eacute; "
     "tutta la tecnica si regge sul fatto che sia il server a chiamare il listener dell&#39;attaccante, non "
     "viceversa. Il componente filtra solo per rete, non per porta, quindi la direzione si apre per intero &mdash; "
     "va bene, &egrave; esattamente la premessa del lab: un server che pu&ograve; uscire.",
@@ -264,7 +266,8 @@ tool_rows = [
     body_row(["router", "VyOS 1.5", "- (OS gi&agrave; completo)",
                "Configure_VyOS_Firewall (consente il traffico in entrambe le direzioni fra la rete "
                "dell&#39;analista e il blocco Meridian, perch&eacute; l&#39;esfiltrazione out-of-band parte dal "
-               "server verso il listener dell&#39;attaccante; tutto il resto resta drop)"]),
+               "server verso il listener dell&#39;attaccante; verso internet esce solo l&#39;analista, con il NAT "
+               "da eth0 come in Primo contatto; tutto il resto resta drop)"]),
 ]
 story.append(make_table(tool_rows, [28 * mm, 32 * mm, 38 * mm, 72 * mm]))
 story.append(Spacer(1, 8))
@@ -299,7 +302,8 @@ pb_rows = [
     body_row(["router", "Configure_VyOS_Firewall", "Configure",
                "Consente il traffico in entrambe le direzioni fra la rete dell&#39;analista e il blocco "
                "Meridian, perch&eacute; l&#39;esfiltrazione out-of-band parte dal server verso il listener "
-               "dell&#39;attaccante; tutto il resto resta drop. Il componente filtra solo per rete, non per "
+               "dell&#39;attaccante; come in tutti i lab, l&#39;analista esce anche verso internet (NAT da eth0); "
+               "tutto il resto resta drop. Il componente filtra solo per rete, non per "
                "porta, quindi la direzione si apre per intero."]),
 ]
 story.append(make_table(pb_rows, [26 * mm, 36 * mm, 20 * mm, 88 * mm]))

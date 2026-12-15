@@ -151,9 +151,10 @@ story.append(P("Stessa topologia di Primo contatto, rete e host identici &mdash;
                "Apache/SSH &mdash; la nuova coppia Install_MySQL_Server / Configure_MySQL_Server.", "Caption"))
 story.append(fitted_image(DIAGRAM_NET, 160 * mm, 95 * mm))
 story.append(P("Vista equivalente senza componenti &mdash; copia dedicata per questo lab in "
-               "risk-language-topology-network-only.drawio (in questa stessa cartella), senza l&#39;uplink NAT "
-               "verso internet presente nella vista condivisa di Primo contatto/Come da manuale: qui non serve, "
-               "le flag si risolvono con il file locale di searchsploit e con nmap, senza consultare NVD dal vivo.",
+               "risk-language-topology-network-only.drawio (in questa stessa cartella), con la stessa uscita verso "
+               "internet di Primo contatto/Come da manuale (NAT da eth0 per il solo segmento dell&#39;analista). "
+               "Le flag di questo lab si risolvono comunque con il file locale di searchsploit e con nmap, "
+               "senza consultare NVD dal vivo.",
                "Caption"))
 
 story.append(P("3. Perch&eacute; queste scelte", "H2c"))

@@ -49,6 +49,9 @@
         <mxCell id="node_router_sub" parent="1" style="text;html=1;fontSize=10;fontColor=#8A94A6;align=center;" value="VyOS 1.5 - router/firewall" vertex="1">
           <mxGeometry height="16" width="200" x="380" y="312" as="geometry" />
         </mxCell>
+        <mxCell id="node_internet" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#263252;strokeColor=#4A5A7A;dashed=1;fontColor=#D6DCE5;fontSize=12;fontStyle=1;" value="Internet (reale)" vertex="1">
+          <mxGeometry height="50" width="200" x="380" y="490" as="geometry" />
+        </mxCell>
         <mxCell id="e_attacker_router" edge="1" parent="1" source="node_attacker" style="endArrow=none;html=1;strokeColor=#2E7D32;strokeWidth=3;" target="node_router">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -57,6 +60,12 @@
         </mxCell>
         <mxCell id="lbl_attacker_router" parent="1" style="text;html=1;fontSize=10;fontColor=#9CCC65;fontStyle=1;" value="eth1 - 198.51.100.0/24 (LAN attaccante)" vertex="1">
           <mxGeometry height="18" width="250" x="210" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="e_router_internet" edge="1" parent="1" source="node_router" style="endArrow=none;html=1;strokeColor=#9CCC65;strokeWidth=3;dashed=1;" target="node_internet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_router_internet" parent="1" style="text;html=1;fontSize=10;fontColor=#9CCC65;fontStyle=1;" value="NAT (solo segmento attaccante, esce da eth0)" vertex="1">
+          <mxGeometry height="18" width="260" x="400" y="462" as="geometry" />
         </mxCell>
         <mxCell id="e_router_web01" edge="1" parent="1" source="node_router" style="endArrow=none;html=1;strokeColor=#9CCC65;strokeWidth=3;" target="node_web01">
           <mxGeometry relative="1" as="geometry" />
