@@ -11,8 +11,11 @@
     "    non in deny, che porta alla macchina: 127.0.0.0/8, 0.0.0.0 o un indirizzo in self (misurato: Require local",
     "    accetta anche le connessioni del server verso un suo indirizzo). I nomi di host non valgono: dipendono dal DNS.",
     "    Dopo UNA decodifica il percorso non contiene ancora path, dopo DUE e' path.",
-    "pass/fail: esempi provati a ogni build, oltre ai riferimenti di tutte le flag."
+    "pass/fail: esempi provati a ogni build, oltre ai riferimenti di tutte le flag.",
+    "_ambiente: lab con ambiente virtuale sul banco. Le loro regole vanno in tools/launcher/flag_rules.json e le controlla il launcher, solo con l'ambiente acceso; gli altri lab restano in src/flags.js, controllati nel browser."
   ],
+  "_ambiente": ["first-contact", "by-the-book", "risk-language", "the-toolbox", "the-spare-copy",
+                "beyond-the-folder", "by-proxy", "hidden-message", "blind-courier"],
   "signal-in-the-noise": [
     {"accept":["FLAG{shadowreg99-proton-mail}"]},
     {"accept":["FLAG{cdn-nwtraders-status-net}"]},

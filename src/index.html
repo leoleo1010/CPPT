@@ -7431,6 +7431,22 @@
   "flagChecking": {
     "it": "Controllo che l'ambiente sia acceso…",
     "en": "Checking that the environment is running…"
+  },
+  "flagSending": {
+    "it": "Controllo la flag…",
+    "en": "Checking the flag…"
+  },
+  "flagTooMany": {
+    "it": "Troppi tentativi su questo lab: riprova tra {s} secondi.",
+    "en": "Too many attempts on this lab: try again in {s} seconds."
+  },
+  "flagOldLauncher": {
+    "it": "Il launcher CPT acceso è di una versione precedente: chiudilo e riaprilo dall'icona CPT, poi invia di nuovo la flag.",
+    "en": "The running CPT launcher is an older version: close it, reopen it from the CPT icon, then submit the flag again."
+  },
+  "flagHintEnv": {
+    "it": "La controlla il launcher CPT sul tuo PC, solo con l'ambiente virtuale di questo lab acceso; le flag risolte restano salvate anche se chiudi la pagina.",
+    "en": "The CPT launcher on your PC checks it, only while this lab's virtual environment is running; solved flags stay saved even if you close the page."
   }
 };
   var LOCALE = (function(){ try { return localStorage.getItem('cpptLocale') || 'it'; } catch (e) { return 'it'; } })();
@@ -7760,7 +7776,7 @@
     if (isTabletop){
       html += '<section class="lab-section"><h2>' + T('s217') + '</h2><p class="lab-section-hint">' + T('s218') + ' ' + T('s219') + ' ' + T('s220') + ' ' + T('s221') + ' ' + T('s222') + ' &mdash; ' + T('s223') + ' ' + T('s224') + ' ' + T('s225') + ' ' + T('s226') + '.</p>' + objectiveChecklist(stage, uid) + '</section>';
     } else {
-      html += '<section class="lab-section"><h2>' + T('s227') + '</h2><p class="lab-section-hint">' + T('s228') + ' ' + T('s229') + ' ' + T('s230') + ', ' + T('s231') + ' ' + T('s232') + ' ' + T('s233') + ' flag ' + T('s234') + ' ' + T('s235') + ' ' + T('s236') + '. ' + T('s237') + ' ' + T('s238') + ' ' + T('s239') + ' ' + T('s240') + ' ' + T('s241') + ' browser &mdash; ' + T('s242') + ' ' + T('s243') + ' ' + T('s244') + ' ' + T('s245') + '.</p>' + challengeSection(stage, uid) + '</section>';
+      html += '<section class="lab-section"><h2>' + T('s227') + '</h2><p class="lab-section-hint">' + T('s228') + ' ' + T('s229') + ' ' + T('s230') + ', ' + T('s231') + ' ' + T('s232') + ' ' + T('s233') + ' flag ' + T('s234') + ' ' + T('s235') + ' ' + T('s236') + '. ' + (labHasEnv(stage.id) ? esc(T('flagHintEnv')) : T('s237') + ' ' + T('s238') + ' ' + T('s239') + ' ' + T('s240') + ' ' + T('s241') + ' browser &mdash; ' + T('s242') + ' ' + T('s243') + ' ' + T('s244') + ' ' + T('s245') + '.') + '</p>' + challengeSection(stage, uid) + '</section>';
     }
 
     html += '<section class="lab-section"><h2>' + T('s246') + ' ' + T('s247') + '</h2><div class="stage-sub">' + T('s248') + '</div><div class="stage-tags">' + stage.skillIdx.map(function(idx){ return '<span class="tag-skill">' + esc(role.skills[idx]) + '</span>'; }).join('') + '</div><div class="stage-sub" style="margin-top:12px">' + T('s249') + '</div><div class="stage-tags">' + stage.knowledgeIdx.map(function(idx){ return '<span class="tag-knowledge">' + esc(role.knowledge[idx]) + '</span>'; }).join('') + '</div></section>';
@@ -7771,7 +7787,7 @@
 
     labMain.innerHTML = html;
     labMain.scrollTop = 0;
-    if (!isTabletop) setTimeout(envRefresh, 0);   // openLab mostra la vista subito dopo
+    if (!isTabletop) setTimeout(function(){ envRefresh(); restoreSolved(stage); }, 0);   // openLab mostra la vista subito dopo
   }
 
   function openLab(role, stageIdx){
@@ -7933,15 +7949,17 @@
 
   // ---------- Flag solo con l'ambiente acceso ----------
   // I lab con un teatro in ~/catalogo/lab_CPPT hanno l'ambiente virtuale sul banco: le loro
-  // flag si inviano solo quando quel lab e' acceso e pronto. Per il launcher "acceso" = i
-  // container cpt-<lab> girano (docker ps), "pronto" = cpt/labs/<lab>/.pronto, scritto da
-  // avvia.sh solo a fine avvio e tolto da ferma.sh. Gli altri lab con flag non hanno un
-  // ambiente e restano sempre aperti. Elenco fisso perche' anche il sito aperto senza
-  // launcher deve sapere quali bloccare; con il launcher si aggiungono i lab che vede lui.
+  // flag le controlla il launcher (POST /api/flag, tools/launcher/flag_check.py), solo quando
+  // quel lab e' acceso e pronto, con un limite di tentativi; nel sito non ci sono nemmeno gli
+  // hash delle loro risposte. Per il launcher "acceso" = i container cpt-<lab> girano
+  // (docker ps), "pronto" = cpt/labs/<lab>/.pronto, scritto da avvia.sh solo a fine avvio e
+  // tolto da ferma.sh. Qui lo stato serve solo a bloccare i campi: decide il launcher.
+  // Gli altri lab con flag non hanno un ambiente: controllo nel browser (flagCheck.js) e
+  // flag risolte nel browser (localStorage). L'elenco viene da flags.js (FLAG_ENV_LABS,
+  // generato da tools/build_flags.js); con il launcher si aggiungono i lab che vede lui.
   var envLabsSeen = [];
   function labHasEnv(id){
-    var fissi = ['first-contact', 'by-the-book', 'risk-language', 'the-toolbox', 'the-spare-copy',
-                 'beyond-the-folder', 'by-proxy', 'hidden-message', 'blind-courier'];
+    var fissi = (typeof FLAG_ENV_LABS !== 'undefined') ? FLAG_ENV_LABS : [];
     return fissi.indexOf(id) >= 0 || (envLabsSeen || []).indexOf(id) >= 0;
   }
   function envFromLauncher(){
@@ -7978,46 +7996,99 @@
     });
   }
 
+  function markSolved(card){
+    card.classList.add('solved');
+    var feedback = card.querySelector('.challenge-feedback');
+    feedback.textContent = '' + T('s275') + ' — flag ' + T('s276') + '.';
+    feedback.className = 'challenge-feedback correct';
+    card.querySelector('.challenge-flag-input').disabled = true;
+    card.querySelector('.challenge-submit').disabled = true;
+  }
+  function markWrong(card, text){
+    var feedback = card.querySelector('.challenge-feedback');
+    feedback.textContent = text || ('' + T('s277') + ' ' + T('s278') + ' — ' + T('s279') + ' ' + T('s280') + ' ' + T('s281') + '.');
+    feedback.className = 'challenge-feedback wrong';
+  }
+
+  // flag risolte dei lab senza ambiente: nel browser, per lab
+  function localSolved(){
+    try { return JSON.parse(localStorage.getItem('cptFlagRisolte') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveLocalSolved(lab, idx){
+    try {
+      var all = localSolved(), list = all[lab] || [];
+      if (list.indexOf(idx) < 0) list.push(idx);
+      all[lab] = list;
+      localStorage.setItem('cptFlagRisolte', JSON.stringify(all));
+    } catch (e) {}
+  }
+  // all'apertura di un lab rimette verdi le flag gia' risolte (dal launcher o dal browser)
+  function restoreSolved(stage){
+    function apply(list){
+      if (currentLabStage !== stage || !list) return;
+      Array.prototype.forEach.call(labMain.querySelectorAll('.challenge-card'), function(card){
+        if (list.indexOf(parseInt(card.getAttribute('data-idx'), 10)) >= 0) markSolved(card);
+      });
+      updateChallengeProgress(labMain, stage.flags.length);
+    }
+    if (!labHasEnv(stage.id)) return apply(localSolved()[stage.id]);
+    if (!envFromLauncher()) return;
+    fetch('/api/flag?lab=' + encodeURIComponent(stage.id), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ apply(j && j.risolte); }, function(){});
+  }
+
   function submitChallenge(card){
     if (!currentLabStage || card.classList.contains('solved') || card.classList.contains('checking')) return;
     var stage = currentLabStage;
     var input = card.querySelector('.challenge-flag-input');
     if (input.disabled) return;
     if (!labHasEnv(stage.id)) return judgeChallenge(card, stage);
-    // lo stato si richiede di nuovo a ogni invio: l'ambiente puo' essere stato fermato da poco
+    // lab con ambiente: decide il launcher (ambiente acceso, limite di tentativi, risposta)
+    var idx = parseInt(card.getAttribute('data-idx'), 10);
     var feedback = card.querySelector('.challenge-feedback');
+    if (!envFromLauncher()){ markWrong(card, flagLockText('senza-launcher')); return; }
     card.classList.add('checking');
-    feedback.textContent = T('flagChecking');
+    feedback.textContent = T('flagSending');
     feedback.className = 'challenge-feedback';
-    fetchEnv().then(function(info){
+    fetch('/api/flag', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lab: stage.id, n: idx, risposta: (input.value || '').trim() })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, j: j }; });
+    }).then(function(res){
       card.classList.remove('checking');
       if (currentLabStage !== stage) return;
-      setFlagLock(stage.id, info);
-      var state = envState(stage.id, info);
-      if (state !== 'su'){
-        feedback.textContent = flagLockText(state);
-        feedback.className = 'challenge-feedback wrong';
-        return;
+      var j = res.j || {};
+      if (res.status === 200){
+        if (j.giusta) markSolved(card); else markWrong(card);
+        updateChallengeProgress(labMain, stage.flags.length);
+      } else if (res.status === 409){
+        markWrong(card, flagLockText(j.codice === 'occupato' ? 'occupato' : 'spento'));
+        envRefresh();   // blocca anche gli altri campi
+      } else if (res.status === 429){
+        markWrong(card, envSub(T('flagTooMany'), { s: j.attesa || 60 }));
+      } else if (res.status === 404 && !j.codice){
+        markWrong(card, T('flagOldLauncher'));   // launcher acceso prima di questa versione
+      } else {
+        markWrong(card, j.errore || ('HTTP ' + res.status));
       }
-      judgeChallenge(card, stage);
+    }, function(){
+      card.classList.remove('checking');
+      if (currentLabStage === stage) markWrong(card, flagLockText('senza-launcher'));
     });
   }
 
+  // lab senza ambiente: controllo nel browser con gli hash di flags.js (flagCheck.js)
   function judgeChallenge(card, stage){
     var idx = parseInt(card.getAttribute('data-idx'), 10);
-    var input = card.querySelector('.challenge-flag-input');
-    var feedback = card.querySelector('.challenge-feedback');
-    var given = (input.value || '').trim();
-    // il sito non contiene le risposte: flags.js ha solo hash, il controllo e' in flagCheck.js
+    var given = (card.querySelector('.challenge-flag-input').value || '').trim();
     if (given && fcCheck(FLAG_CHECKS, stage.id, idx, given)){
-      card.classList.add('solved');
-      feedback.textContent = '' + T('s275') + ' — flag ' + T('s276') + '.';
-      feedback.className = 'challenge-feedback correct';
-      input.disabled = true;
-      card.querySelector('.challenge-submit').disabled = true;
+      markSolved(card);
+      saveLocalSolved(stage.id, idx);
     } else {
-      feedback.textContent = '' + T('s277') + ' ' + T('s278') + ' — ' + T('s279') + ' ' + T('s280') + ' ' + T('s281') + '.';
-      feedback.className = 'challenge-feedback wrong';
+      markWrong(card);
     }
     updateChallengeProgress(labMain, stage.flags.length);
   }

@@ -11,6 +11,11 @@ soluzione lo usa e la vista TopoViewer in VS Code (estensione vscode-topoviewer)
 "Ferma ambiente virtuale" chiama POST /api/ambiente/ferma: il launcher chiude le shell del lab
 e lancia cpt/ferma.sh <lab> (spegne e cancella le macchine del lab: il prossimo avvio le ricrea).
 
+Flag dei lab con ambiente: POST /api/flag {lab, n, risposta} le controlla qui (flag_check.py,
+regole con soli hash in flag_rules.json, che non si serve al browser), solo se l'ambiente di
+quel lab e' acceso e pronto e al massimo TENTATIVI_MAX tentativi al minuto per lab; le flag
+risolte restano in %LOCALAPPDATA%\\cpt-launcher\\flag_risolte.json (GET /api/flag?lab=<lab>).
+
 Solo da questo PC: ascolta su 127.0.0.1, accetta solo Host 127.0.0.1/localhost e, per le
 richieste che accendono qualcosa, solo l'Origin del sito stesso.
 Log: %LOCALAPPDATA%\\cpt-launcher\\launcher.log
@@ -29,6 +34,9 @@ import threading
 import time
 import webbrowser
 from pathlib import Path
+from urllib.parse import parse_qs
+
+import flag_check
 
 DISTRO = "Ubuntu-24.04"
 PORTA = 8765
@@ -45,6 +53,7 @@ ORIGINI = {f"http://127.0.0.1:{PORTA}", f"http://localhost:{PORTA}"}
 SENZA_FINESTRA = 0x08000000     # CREATE_NO_WINDOW
 NUOVA_CONSOLE = 0x00000010      # CREATE_NEW_CONSOLE
 COLORI = {"attaccante": "Cyan", "router": "White", "macchina": "Magenta", "arbitro": "Yellow"}
+TENTATIVI_MAX, TENTATIVI_FINESTRA = 10, 60    # tentativi di flag per lab, in secondi
 
 _log_lock = threading.Lock()
 
@@ -142,6 +151,77 @@ def lab_acceso():
         return False
     accesi = [x[4:] for x in out.split() if x.startswith("cpt-")]
     return accesi[0] if len(accesi) == 1 else (accesi or None)
+
+
+# --- flag dei lab con ambiente ----------------------------------------------------------------
+
+_flag_lock = threading.Lock()
+_tentativi = {}                  # lab -> istanti degli ultimi tentativi
+_regole = {"mtime": None, "dati": {}}
+
+
+def regole_flag():
+    """flag_rules.json, riletto se cambia (dopo node tools/build_flags.js)."""
+    try:
+        mtime = flag_check.REGOLE.stat().st_mtime
+        if mtime != _regole["mtime"]:
+            _regole.update(dati=flag_check.carica(), mtime=mtime)
+    except (OSError, ValueError) as e:
+        log(f"flag_rules.json non leggibile: {e}")
+    return _regole["dati"]
+
+
+def flag_risolte():
+    try:
+        with open(DATI / "flag_risolte.json", encoding="utf-8") as f:
+            dati = json.load(f)
+        return dati if isinstance(dati, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def segna_risolta(lab, n):
+    """Aggiunge la flag n del lab al file delle risolte; ritorna l'elenco del lab."""
+    dati = flag_risolte()
+    lista = sorted(set(dati.get(lab, [])) | {n})
+    dati[lab] = lista
+    tmp = DATI / "flag_risolte.json.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(dati, f, indent=2)
+    os.replace(tmp, DATI / "flag_risolte.json")
+    return lista
+
+
+def ambiente_su(lab):
+    """"su", "occupato" (avvio o arresto in corso) o "spento": lo stato si rilegge, senza cache."""
+    with _stato_lock:
+        if STATO["fase"] in ("avvio", "arresto"):
+            return "occupato"
+    if lab_acceso() == lab and (BANCO.lab_dir(lab) / ".pronto").exists():
+        return "su"
+    return "spento"
+
+
+def prova_flag(lab, n, risposta):
+    """(codice HTTP, risposta JSON) per un tentativo sulla flag n (da 0) del lab."""
+    regole = regole_flag().get(lab)
+    if not regole or not 0 <= n < len(regole):
+        return 404, {"codice": "sconosciuta", "errore": f"flag sconosciuta: {lab} {n + 1}"}
+    stato = ambiente_su(lab)
+    if stato != "su":
+        return 409, {"codice": stato, "errore": "l'ambiente del lab non e' acceso"}
+    with _flag_lock:
+        adesso = time.time()
+        recenti = [t for t in _tentativi.get(lab, []) if adesso - t < TENTATIVI_FINESTRA]
+        if len(recenti) >= TENTATIVI_MAX:
+            _tentativi[lab] = recenti
+            attesa = int(TENTATIVI_FINESTRA - (adesso - recenti[0])) + 1
+            return 429, {"codice": "troppi", "attesa": attesa, "errore": f"troppi tentativi: riprova tra {attesa} s"}
+        _tentativi[lab] = recenti + [adesso]
+        giusta = flag_check.controlla(regole_flag(), lab, n, risposta)
+        risolte = segna_risolta(lab, n) if giusta else flag_risolte().get(lab, [])
+    log(f"flag {lab} {n + 1}: {'giusta' if giusta else 'sbagliata'}")
+    return 200, {"giusta": giusta, "risolte": risolte}
 
 
 # --- finestre e processi di Windows -----------------------------------------------------------
@@ -424,6 +504,11 @@ class Gestore(http.server.BaseHTTPRequestHandler):
                 "burp": sorted(LAB_BURP),
                 "stato": stato_copia(),
             })
+        if percorso == "/api/flag":     # flag gia' risolte di un lab
+            lab = (parse_qs(self.path.split("?", 1)[1] if "?" in self.path else "").get("lab") or [""])[0]
+            if not NOME_LAB.match(lab):
+                return self.rispondi(400, {"codice": "lab", "errore": "lab non valido"})
+            return self.rispondi(200, {"risolte": flag_risolte().get(lab, [])})
         if percorso == "/":
             self.send_response(302)
             self.send_header("Location", "/index.html")
@@ -442,7 +527,7 @@ class Gestore(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.host_valido() or self.headers.get("Origin") not in ORIGINI:
             return self.rispondi(403, {"errore": "origine non ammessa"})
-        azione = {"/api/ambiente/avvia": "avvio", "/api/ambiente/ferma": "arresto"}.get(self.path)
+        azione = {"/api/ambiente/avvia": "avvio", "/api/ambiente/ferma": "arresto", "/api/flag": "flag"}.get(self.path)
         if not azione:
             return self.rispondi(404, {"errore": "non trovato"})
         if not self.headers.get("Content-Type", "").startswith("application/json"):
@@ -451,8 +536,14 @@ class Gestore(http.server.BaseHTTPRequestHandler):
             lunghezza = int(self.headers.get("Content-Length", "0"))
             dati = json.loads(self.rfile.read(min(lunghezza, 4096)) or b"{}")
             lab, da_zero = str(dati.get("lab", "")), bool(dati.get("daZero"))
+            if azione == "flag":
+                n, risposta = dati.get("n"), str(dati.get("risposta", ""))[:1000]
         except (ValueError, AttributeError):
             return self.rispondi(400, {"errore": "richiesta non valida"})
+        if azione == "flag":
+            if not NOME_LAB.match(lab) or not isinstance(n, int) or isinstance(n, bool):
+                return self.rispondi(400, {"codice": "richiesta", "errore": "richiesta non valida"})
+            return self.rispondi(*prova_flag(lab, n, risposta))
         if not NOME_LAB.match(lab) or lab not in in_cache("disponibili", 30, labs_disponibili):
             return self.rispondi(404, {"errore": f"lab senza ambiente: {lab}"})
         with _stato_lock:

@@ -1,4 +1,6 @@
-// Controllo delle flag dei lab, tutto nel browser.
+// Controllo delle flag dei lab SENZA ambiente virtuale, nel browser. Quelli con ambiente
+// (FLAG_ENV_LABS in flags.js) li controlla il launcher con tools/launcher/flag_check.py,
+// la stessa logica in Python, solo con l'ambiente acceso.
 // Il sito non contiene le risposte: per ogni flag src/flags.js (generato da
 // tools/build_flags.js a partire da tools/flag_answers.json) ha una regola fatta
 // solo di hash SHA-256 con sale (id del lab e numero della flag). Qui la risposta viene normalizzata, passata nella regola e
