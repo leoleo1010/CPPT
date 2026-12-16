@@ -9,7 +9,7 @@ Apre il browser su http://127.0.0.1:8765/. Nella pagina di un lab, sezione Ambie
 e, quando il lab e' pronto, apre le shell delle macchine, il sito del lab, Burp se la
 soluzione lo usa e la vista TopoViewer in VS Code (estensione vscode-topoviewer).
 "Ferma ambiente virtuale" chiama POST /api/ambiente/ferma: il launcher chiude le shell del lab
-e lancia cpt/ferma.sh <lab> (ferma il lab e cancella gli altri lab fermi per liberare spazio).
+e lancia cpt/ferma.sh <lab> (spegne e cancella le macchine del lab: il prossimo avvio le ricrea).
 
 Solo da questo PC: ascolta su 127.0.0.1, accetta solo Host 127.0.0.1/localhost e, per le
 richieste che accendono qualcosa, solo l'Origin del sito stesso.
@@ -293,7 +293,7 @@ def apri_tutto(lab):
                   ["ARBITRO   banco di prova (WSL, ~/lab-ansible-base)",
                    f"!cpt/avvia.sh {lab}             riaccende e ricontrolla",
                    f"!cpt/avvia.sh {lab} --da-zero   rifa' le macchine",
-                   f"!cpt/ferma.sh {lab}             ferma il lab e libera spazio",
+                   f"!cpt/ferma.sh {lab}             spegne e cancella il lab",
                    f"!containerlab inspect -t {t}",
                    f"!less cpt/labs/{lab}/avvio.log     dettaglio dell'ultimo avvio"],
                   f"wsl.exe -d {DISTRO} --cd {BANCO.wsl}")

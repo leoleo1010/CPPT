@@ -661,7 +661,9 @@
     padding:14px 16px;
     transition:border-color .2s ease, box-shadow .2s ease;
   }
-  .challenge-card.solved{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), 0 0 20px -6px var(--glow);}
+  /* flag giusta = verde, qualunque sia il colore del ruolo (il pentester e' rosso) */
+  .challenge-card.solved{border-color:var(--accent-green);box-shadow:0 0 0 1px var(--accent-green), 0 0 20px -6px var(--glow-green);}
+  .challenge-card.solved .challenge-num{color:var(--accent-green);border-color:var(--accent-green);}
   .challenge-q{
     display:flex;gap:10px;align-items:baseline;
     font-size:13.5px;font-weight:600;color:var(--ink);
@@ -694,7 +696,7 @@
     padding:8px 10px;
   }
   .challenge-flag-input:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
-  .challenge-card.solved .challenge-flag-input{color:var(--accent);border-color:var(--accent);}
+  .challenge-card.solved .challenge-flag-input{color:var(--accent-green);border-color:var(--accent-green);}
   .challenge-submit{
     flex:0 0 auto;
     font-family:var(--font-sans);font-size:13px;font-weight:700;
@@ -703,15 +705,22 @@
     cursor:pointer;
   }
   .challenge-submit:disabled{opacity:.6;cursor:default;}
+  .challenge-card.solved .challenge-submit{background:var(--accent-green);}
   .challenge-feedback{min-height:16px;font-size:12px;margin-top:6px;}
-  .challenge-feedback.correct{color:var(--accent);}
+  .challenge-feedback.correct{color:var(--accent-green);}
   .challenge-feedback.wrong{color:var(--accent-red);}
   .challenge-progress{
     margin-top:12px;
     font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;
     color:var(--ink-faint);
   }
-  .challenge-progress.complete{color:var(--accent);}
+  .challenge-progress.complete{color:var(--accent-green);}
+  /* flag di un lab con ambiente: bloccate finche' l'ambiente non e' acceso e pronto */
+  .challenge-lock{
+    font-size:12.5px;color:var(--ink-muted);background:var(--panel-2);
+    border:1px dashed var(--line-soft);border-radius:8px;padding:8px 12px;margin:0 0 12px;
+  }
+  .challenge-list.locked .challenge-card:not(.solved) .challenge-flag-row{opacity:.5;}
 
   .env-card{
     background:var(--panel-2);border:1px solid var(--line-soft);border-radius:10px;padding:16px;
@@ -7328,24 +7337,24 @@
     "en": "This lab has no theater on the bench yet (catalogo/lab_CPPT): there is nothing to start."
   },
   "envHintFirst": {
-    "it": "Accende sul tuo PC le macchine del lab (containerlab su WSL) con i componenti del teatro, poi apre le shell, il sito e, se servono, Burp e la vista TopoViewer di VS Code. Il primo avvio richiede qualche minuto, i successivi pochi secondi.",
-    "en": "Starts the lab machines on your PC (containerlab on WSL) with the theater components, then opens the shells, the website and, when needed, Burp and the VS Code TopoViewer. The first start takes a few minutes, later ones a few seconds."
+    "it": "Crea sul tuo PC le macchine del lab (containerlab su WSL) con i componenti del teatro, poi apre le shell, il sito e, se servono, Burp e la vista TopoViewer di VS Code. Richiede qualche minuto: le macchine si creano da zero a ogni avvio e Ferma le cancella.",
+    "en": "Creates the lab machines on your PC (containerlab on WSL) with the theater components, then opens the shells, the website and, when needed, Burp and the VS Code TopoViewer. It takes a few minutes: the machines are built from scratch on every start and Stop deletes them."
   },
   "envHintReady": {
     "it": "Il lab è già pronto sul banco: si riaccende in pochi secondi e si aprono shell, sito e strumenti.",
     "en": "The lab is already prepared on the bench: it restarts in a few seconds and opens shells, website and tools."
   },
   "envHintOn": {
-    "it": "Il lab è acceso. Premi di nuovo per riaprire shell, sito e strumenti; Ferma lo spegne e libera spazio; Ricrea da zero rifà le macchine.",
-    "en": "The lab is running. Press again to reopen shells, website and tools; Stop shuts it down and frees space; Rebuild from scratch recreates the machines."
+    "it": "Il lab è acceso. Premi di nuovo per riaprire shell, sito e strumenti; Ferma lo spegne e cancella le sue macchine; Ricrea da zero rifà le macchine.",
+    "en": "The lab is running. Press again to reopen shells, website and tools; Stop shuts it down and deletes its machines; Rebuild from scratch recreates the machines."
   },
   "envHintOther": {
     "it": "Sto avviando un altro lab ({lab}): aspetta che finisca.",
     "en": "Another lab is starting ({lab}): wait for it to finish."
   },
   "envHintStops": {
-    "it": "Resta acceso un lab alla volta: {lab} verrà fermato (non cancellato).",
-    "en": "One lab runs at a time: {lab} will be stopped (not deleted)."
+    "it": "Resta acceso un lab alla volta: {lab} verrà spento e cancellato.",
+    "en": "One lab runs at a time: {lab} will be shut down and deleted."
   },
   "envReadyIn": {
     "it": "Pronto in {s} s.",
@@ -7384,8 +7393,8 @@
     "en": "Stop virtual environment"
   },
   "envStopAsk": {
-    "it": "Fermare il lab? Chiudo le sue shell e spengo le macchine, che restano sul disco e si riaccendono in pochi secondi. Per liberare spazio cancello gli altri lab fermi: si ricreano al prossimo avvio, in qualche minuto. Burp e il browser restano aperti.",
-    "en": "Stop the lab? Its shells are closed and its machines are shut down; they stay on disk and restart in a few seconds. To free space, the other stopped labs are deleted: they are rebuilt on their next start, in a few minutes. Burp and the browser stay open."
+    "it": "Fermare il lab? Chiudo le sue shell, spengo le macchine e le cancello per liberare spazio: le modifiche fatte dentro le macchine si perdono e il prossimo avvio le ricrea da zero, in qualche minuto. Burp e il browser restano aperti.",
+    "en": "Stop the lab? Its shells are closed and its machines are shut down and deleted to free space: changes made inside the machines are lost and the next start rebuilds them from scratch, in a few minutes. Burp and the browser stay open."
   },
   "envStopping": {
     "it": "In arresto",
@@ -7406,6 +7415,22 @@
   "envHintOtherStop": {
     "it": "Sto fermando un altro lab ({lab}): aspetta che finisca.",
     "en": "Another lab is stopping ({lab}): wait for it to finish."
+  },
+  "flagLockOff": {
+    "it": "Flag bloccate: si inviano solo con l'ambiente virtuale di questo lab acceso. Avvialo dalla sezione Ambiente.",
+    "en": "Flags locked: they can be submitted only while this lab's virtual environment is running. Start it from the Environment section."
+  },
+  "flagLockBusy": {
+    "it": "Flag bloccate: l'ambiente virtuale si sta avviando o fermando. Si sbloccano quando è pronto.",
+    "en": "Flags locked: the virtual environment is starting or stopping. They unlock when it is ready."
+  },
+  "flagLockNoLauncher": {
+    "it": "Flag bloccate: si inviano solo con l'ambiente virtuale acceso. Apri il sito dall'icona CPT e avvia l'ambiente dalla sezione Ambiente.",
+    "en": "Flags locked: they can be submitted only while the virtual environment is running. Open the site from the CPT icon and start the environment from the Environment section."
+  },
+  "flagChecking": {
+    "it": "Controllo che l'ambiente sia acceso…",
+    "en": "Checking that the environment is running…"
   }
 };
   var LOCALE = (function(){ try { return localStorage.getItem('cpptLocale') || 'it'; } catch (e) { return 'it'; } })();
@@ -7598,6 +7623,7 @@
     tabProfile.classList.toggle('active', tab === 'profile');
     tabPath.classList.toggle('active', tab === 'path');
     renderActive();
+    saveView();
   }
 
   function renderPanel(role){
@@ -7622,6 +7648,7 @@
     scrim.classList.add('show');
     lastTrigger = trigger;
     panelClose.focus();
+    saveView();
   }
   function closePanel(){
     panel.classList.remove('open');
@@ -7629,6 +7656,7 @@
     panel.inert = true;
     nodes.forEach(function(n){ n.el.classList.remove('is-open'); });
     if (lastTrigger) lastTrigger.focus();
+    saveView();
   }
 
   function objectiveChecklist(stage, uid){
@@ -7642,7 +7670,10 @@
   }
 
   function challengeSection(stage, uid){
-    var html = '<div class="challenge-list">';
+    // lab con ambiente: si parte bloccati, setFlagLock sblocca quando il launcher dice che e' su
+    var env = labHasEnv(stage.id), off = env ? ' disabled' : '';
+    var html = env ? '<p class="challenge-lock">' + esc(T('flagChecking')) + '</p>' : '';
+    html += '<div class="challenge-list' + (env ? ' locked' : '') + '">';
     stage.flags.forEach(function(obj, i){
       var qid = 'ans-' + uid + '-' + i;
       html += '<div class="challenge-card" data-idx="' + i + '">';
@@ -7650,7 +7681,7 @@
       html += '<label class="challenge-label" for="' + qid + '">' + T('s202') + ' ' + T('s203') + ' / ' + T('s204') + '</label>';
       html += '<textarea class="challenge-answer" id="' + qid + '" rows="2" placeholder="' + T('s205') + ' ' + T('s206') + ' ' + T('s207') + ' ' + T('s208') + '"></textarea>';
       html += '<label class="challenge-label">Flag</label>';
-      html += '<div class="challenge-flag-row"><input class="challenge-flag-input" type="text" placeholder="FLAG{...}" autocomplete="off" spellcheck="false"><button type="button" class="challenge-submit">' + T('s209') + '</button></div>';
+      html += '<div class="challenge-flag-row"><input class="challenge-flag-input" type="text" placeholder="FLAG{...}" autocomplete="off" spellcheck="false"' + off + '><button type="button" class="challenge-submit"' + off + '>' + T('s209') + '</button></div>';
       html += '<div class="challenge-feedback" aria-live="polite"></div>';
       html += '</div>';
     });
@@ -7753,6 +7784,7 @@
     customEntryBtn.hidden = true;
     document.body.classList.add('subview-open');
     labBack.focus();
+    saveView();
   }
   function closeLab(){
     clearTimeout(envTimer);
@@ -7760,6 +7792,7 @@
     appEl.hidden = false;
     customEntryBtn.hidden = false;
     document.body.classList.remove('subview-open');
+    saveView();
   }
 
   function openCustomView(){
@@ -7769,12 +7802,50 @@
     customEntryBtn.hidden = true;
     document.body.classList.add('subview-open');
     customBack.focus();
+    saveView();
   }
   function closeCustomView(){
     customView.hidden = true;
     appEl.hidden = false;
     customEntryBtn.hidden = false;
     document.body.classList.remove('subview-open');
+    saveView();
+  }
+
+  // ---------- Pagina aperta nell'indirizzo ----------
+  // La vista aperta va nell'hash (#ruolo/<id>, #ruolo/<id>/percorso, #lab/<ruolo>/<lab>,
+  // #custom): ricaricando si torna li' e non alla mappa. replaceState non aggiunge voci
+  // alla cronologia; se il browser lo rifiuta (file://) si usa location.replace.
+  function setHash(h){
+    var url = location.href.split('#')[0] + (h ? '#' + h : '');
+    if (location.href === url) return;
+    try { history.replaceState(null, '', url); }
+    catch (e) { location.replace('#' + h); }
+  }
+  function saveView(){
+    if (!labView.hidden && currentLabRole && currentLabStage) setHash('lab/' + currentLabRole.id + '/' + currentLabStage.id);
+    else if (!customView.hidden) setHash('custom');
+    else if (panel.classList.contains('open') && currentRole) setHash('ruolo/' + currentRole.id + (currentTab === 'path' ? '/percorso' : ''));
+    else setHash('');
+  }
+  function restoreView(){
+    var parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+    var role = ROLES.filter(function(r){ return r.id === parts[1]; })[0];
+    if (parts[0] === 'lab' && role){
+      var stages = (PATHS[role.id] || {}).stages || [];
+      for (var i = 0; i < stages.length; i++){
+        if (stages[i].id === parts[2]){ openLab(role, i); return; }
+      }
+    } else if (parts[0] === 'ruolo' && role){
+      var node = nodes.filter(function(n){ return n.role.id === role.id; })[0];
+      openPanel(role, node ? node.el : null);
+      if (parts[2] === 'percorso') setTab('path');
+      return;
+    } else if (parts[0] === 'custom'){
+      openCustomView();
+      return;
+    }
+    setHash('');   // hash vuoto o di una pagina che non esiste piu': resta la mappa
   }
 
   graph.addEventListener('click', function(e){
@@ -7860,14 +7931,85 @@
     }
   });
 
+  // ---------- Flag solo con l'ambiente acceso ----------
+  // I lab con un teatro in ~/catalogo/lab_CPPT hanno l'ambiente virtuale sul banco: le loro
+  // flag si inviano solo quando quel lab e' acceso e pronto. Per il launcher "acceso" = i
+  // container cpt-<lab> girano (docker ps), "pronto" = cpt/labs/<lab>/.pronto, scritto da
+  // avvia.sh solo a fine avvio e tolto da ferma.sh. Gli altri lab con flag non hanno un
+  // ambiente e restano sempre aperti. Elenco fisso perche' anche il sito aperto senza
+  // launcher deve sapere quali bloccare; con il launcher si aggiungono i lab che vede lui.
+  var envLabsSeen = [];
+  function labHasEnv(id){
+    var fissi = ['first-contact', 'by-the-book', 'risk-language', 'the-toolbox', 'the-spare-copy',
+                 'beyond-the-folder', 'by-proxy', 'hidden-message', 'blind-courier'];
+    return fissi.indexOf(id) >= 0 || (envLabsSeen || []).indexOf(id) >= 0;
+  }
+  function envFromLauncher(){
+    return location.protocol === 'http:' && ['127.0.0.1', 'localhost'].indexOf(location.hostname) >= 0;
+  }
+  function fetchEnv(){
+    if (!envFromLauncher()) return Promise.resolve(null);
+    return fetch('/api/ambiente', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(info){ envLabsSeen = info.disponibili || []; return info; },
+            function(){ return null; });
+  }
+  // 'su' | 'spento' | 'occupato' | 'senza-launcher'
+  function envState(lab, info){
+    if (!info) return 'senza-launcher';
+    var st = info.stato || {};
+    if (st.fase === 'avvio' || st.fase === 'arresto') return 'occupato';
+    if (info.acceso === lab && (info.pronti || []).indexOf(lab) >= 0) return 'su';
+    return 'spento';
+  }
+  function flagLockText(state){
+    return T(state === 'occupato' ? 'flagLockBusy' : state === 'senza-launcher' ? 'flagLockNoLauncher' : 'flagLockOff');
+  }
+  function setFlagLock(lab, info){
+    if (!currentLabStage || currentLabStage.id !== lab || !labHasEnv(lab)) return;
+    var state = envState(lab, info), locked = state !== 'su';
+    var note = labMain.querySelector('.challenge-lock'), list = labMain.querySelector('.challenge-list');
+    if (note){ note.hidden = !locked; note.textContent = locked ? flagLockText(state) : ''; }
+    if (list) list.classList.toggle('locked', locked);
+    Array.prototype.forEach.call(labMain.querySelectorAll('.challenge-card'), function(card){
+      if (card.classList.contains('solved')) return;
+      card.querySelector('.challenge-flag-input').disabled = locked;
+      card.querySelector('.challenge-submit').disabled = locked;
+    });
+  }
+
   function submitChallenge(card){
-    if (!currentLabStage || card.classList.contains('solved')) return;
+    if (!currentLabStage || card.classList.contains('solved') || card.classList.contains('checking')) return;
+    var stage = currentLabStage;
+    var input = card.querySelector('.challenge-flag-input');
+    if (input.disabled) return;
+    if (!labHasEnv(stage.id)) return judgeChallenge(card, stage);
+    // lo stato si richiede di nuovo a ogni invio: l'ambiente puo' essere stato fermato da poco
+    var feedback = card.querySelector('.challenge-feedback');
+    card.classList.add('checking');
+    feedback.textContent = T('flagChecking');
+    feedback.className = 'challenge-feedback';
+    fetchEnv().then(function(info){
+      card.classList.remove('checking');
+      if (currentLabStage !== stage) return;
+      setFlagLock(stage.id, info);
+      var state = envState(stage.id, info);
+      if (state !== 'su'){
+        feedback.textContent = flagLockText(state);
+        feedback.className = 'challenge-feedback wrong';
+        return;
+      }
+      judgeChallenge(card, stage);
+    });
+  }
+
+  function judgeChallenge(card, stage){
     var idx = parseInt(card.getAttribute('data-idx'), 10);
     var input = card.querySelector('.challenge-flag-input');
     var feedback = card.querySelector('.challenge-feedback');
     var given = (input.value || '').trim();
     // il sito non contiene le risposte: flags.js ha solo hash, il controllo e' in flagCheck.js
-    if (given && fcCheck(FLAG_CHECKS, currentLabStage.id, idx, given)){
+    if (given && fcCheck(FLAG_CHECKS, stage.id, idx, given)){
       card.classList.add('solved');
       feedback.textContent = '' + T('s275') + ' — flag ' + T('s276') + '.';
       feedback.className = 'challenge-feedback correct';
@@ -7877,7 +8019,7 @@
       feedback.textContent = '' + T('s277') + ' ' + T('s278') + ' — ' + T('s279') + ' ' + T('s280') + ' ' + T('s281') + '.';
       feedback.className = 'challenge-feedback wrong';
     }
-    updateChallengeProgress(labMain, currentLabStage.flags.length);
+    updateChallengeProgress(labMain, stage.flags.length);
   }
 
   labMain.addEventListener('click', function(e){
@@ -7908,14 +8050,14 @@
     clearTimeout(envTimer);
     var card = envCard();
     if (!card || labView.hidden) return;
-    if (location.protocol !== 'http:' || ['127.0.0.1', 'localhost'].indexOf(location.hostname) < 0){
-      envRender(card, null);
-      return;
-    }
-    fetch('/api/ambiente', { cache: 'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(info){ if (envCard() === card) envRender(card, info); },
-            function(){ if (envCard() === card) envRender(card, null); });
+    fetchEnv().then(function(info){
+      if (envCard() !== card) return;
+      envRender(card, info);   // durante avvio e arresto si ripete da sola ogni 1,5 s
+      var lab = card.getAttribute('data-lab');
+      setFlagLock(lab, info);
+      // a riposo si ricontrolla ogni 15 s: le flag seguono l'ambiente anche se si ferma da fuori
+      if (info && envState(lab, info) !== 'occupato') envTimer = setTimeout(envRefresh, 15000);
+    });
   }
   function envList(title, items, cls){
     if (!items || !items.length) return '';
@@ -8555,6 +8697,7 @@
     });
   }
   applyStaticI18n();
+  restoreView();
 
 })();
 </script>
